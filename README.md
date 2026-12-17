@@ -6,7 +6,13 @@
 
 采用规则实现，不调用付费模型或在线模型 API。浏览器可直接对话与使用参数表单。GitHub 保存源码，本仓库地址不是在线使用网址。
 
-已领取腾讯云 CloudBase 体验环境，订单实付0元，有效期至2027年6月17日，3000资源点，不支持超限按量付费。免费资源有总额度限制，不等于无限使用。尚未完成云端发布及国内独立网络验收，暂未提供正式作业网址。
+已领取腾讯云 CloudBase 体验环境，订单实付0元，有效期至2027年6月17日，3000资源点，不支持超限按量付费。免费资源有总额度限制，不等于无限使用。已完成云端发布与不带登录信息的公网验收。
+
+在线使用网址
+
+[打开期权对话助手](https://option-lab-d7gts3itjc419cce5-1563632972.ap-shanghai.app.tcloudbase.com/)
+
+该地址由腾讯云上海环境提供，GitHub 保存源码。默认测试域名存在访问频率和稳定性限制。未逐一验证国内不同运营商的网络。首次冷启动可能较慢，报告缓存也受实例生命周期影响。
 
 ## 本地运行
 
@@ -34,7 +40,7 @@ Black–Scholes 定价与五项 Greeks，由 Python 计算。CRR 二叉树使用
 python verify.py
 ```
 
-已通过34项计算测试、6类课程案例及14项HTTP检查。dialogue_test_report.json 记录14轮规则对话HTTP验收，涵盖正常看涨和看跌、缺项追问、补充信息、多轮修改、负波动率、模糊单位、到期、超范围及工具失败模拟。cloudbase/runtime_test_report.json 记录Node.js + Pyodide部署运行时的11项检查。对应验证脚本在 tests 目录。
+已通过34项计算测试、6类课程案例及14项HTTP检查。dialogue_test_report.json 记录14轮规则对话HTTP验收，涵盖正常看涨和看跌、缺项追问、补充信息、多轮修改、负波动率、模糊单位、到期、超范围及工具失败模拟。cloudbase/runtime_test_report.json 记录Node.js + Pyodide部署运行时的11项检查。公网部署另已通过13项检查，见 public_acceptance_report.json。对应验证脚本在 tests 目录。
 
 conversation_cases.json 和 agent_prompt.md 为早期模型接入研究资料，其中模型端到端验收仍为 not_run。当前规则实现的验收记录另行提供，不将其冒充大模型测试。WorkBuddy 技能保留在 option-lab 目录，作为可选本机调用方式。
 
@@ -64,4 +70,4 @@ GitHub Pages 不能直接运行 Python 服务，不能仅开启 Pages 就获得�
 
 engine.py 为金融计算，dialogue.py 为规则识别与解释，app.py 为本地服务，report.py 为报告，web/index.html 为界面。reference.py、test_engine.py、verify.py 为独立参考和复核。cloudbase 为免费云函数适配。
 
-未上传个人原始文档、兑换码、密钥或本机历史调用记录。当前仓库为开发版本，最终交付仍应核验公网网址并准备5–8分钟展示。
+未上传个人原始文档、兑换码、密钥或本机历史调用记录。当前仓库为可运行开发版本，公开网址已验收，正式交作业前建议复查额度和链接，准备5–8分钟展示。
