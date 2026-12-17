@@ -102,7 +102,7 @@ def render_report(record, test_report=None, acceptance=None):
     sections += [
         "<h2>8. 金融解释与待验收内容</h2>",
         "".join("<p>" + escape(text) + "</p>" for text in result["interpretation"]),
-        "<p><strong>尚未接入大模型：</strong>自然语言抽参、主动追问、多轮参数沿用、真实模型调用工具及自由文本解释尚未验证。不得把本地确定性测试当作完整AI智能体测试。</p>",
+        "<p><strong>规则编程实现：</strong>网页可按已实现的中文规则追问与修改参数，数值由 Python 计算。未接入大模型，规则对话验收与模型验收分别记录。超出规则的请求需明确参数或使用表单。</p>",
         "<h2>9. 复现记录</h2>",
         f"<p>记录ID：{escape(record['request_id'])}<br>计算时间：{escape(record['timestamp'])}<br>计算代码指纹：{escape(result.get('engine_version', '历史记录未提供'))}<br>运行方式：本机Python；扣子及模型API请求为0。</p>",
         "<p>复现步骤：使用本项目相同计算代码，将以下原始输入提交至本地 /api/calculate；可下载JSON调用记录查看完整输出。</p>",

@@ -1,0 +1,11 @@
+{
+  "name": "option-lab-cloudbase",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "pyodide": "314.0.8"
+  },
+  "scripts": {
+    "start": "node index.js"
+  }
+}

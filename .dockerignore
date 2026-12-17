@@ -6,6 +6,7 @@
 !report.py
 !test_engine.py
 !cloud_server.py
+!dialogue.py
 !reference_answers.json
 !test_report.json
 !acceptance_report.json

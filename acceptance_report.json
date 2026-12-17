@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T11:45:02+08:00",
+  "timestamp": "2026-12-17T17:07:58+08:00",
   "scope": "本地计算、真实HTTP接口与确定性流程；AI对话和扣子接入尚未验证。",
   "success": true,
   "calculation_tests": {
@@ -34,8 +34,8 @@
         "独立参考 5.376620585926，绝对误差 7.1054273576e-15，阈值0.01元"
       ],
       "actual_response": {
-        "request_id": "8b5c7aba0fae",
-        "timestamp": "2026-12-17T11:45:01+08:00",
+        "request_id": "0b4a9c5e330c",
+        "timestamp": "2026-12-17T17:07:56+08:00",
         "status": "success",
         "source": "local_python",
         "raw_input": {
@@ -462,8 +462,8 @@
         "独立参考 9.331853129589，绝对误差 1.42108547152e-14，阈值0.01元"
       ],
       "actual_response": {
-        "request_id": "deae7fb795a2",
-        "timestamp": "2026-12-17T11:45:01+08:00",
+        "request_id": "68afad5a03e7",
+        "timestamp": "2026-12-17T17:07:56+08:00",
         "status": "success",
         "source": "local_python",
         "raw_input": {
@@ -888,8 +888,8 @@
         "拒绝原因：请补充：剩余期限、波动率。"
       ],
       "actual_response": {
-        "request_id": "ee5e2f200cdd",
-        "timestamp": "2026-12-17T11:45:01+08:00",
+        "request_id": "21f3bd631c16",
+        "timestamp": "2026-12-17T17:07:56+08:00",
         "status": "rejected",
         "kind": "missing_fields",
         "message": "请补充：剩余期限、波动率。",
@@ -938,8 +938,8 @@
         "拒绝原因：波动率不能为负数。"
       ],
       "actual_response": {
-        "request_id": "fcad59d9fe6c",
-        "timestamp": "2026-12-17T11:45:01+08:00",
+        "request_id": "47cb85164acb",
+        "timestamp": "2026-12-17T17:07:57+08:00",
         "status": "rejected",
         "kind": "invalid_input",
         "message": "波动率不能为负数。",
@@ -988,8 +988,8 @@
         "HTTP 200，预期 200"
       ],
       "actual_response": {
-        "request_id": "127c4ff35176",
-        "timestamp": "2026-12-17T11:45:01+08:00",
+        "request_id": "c2b5c6a5c935",
+        "timestamp": "2026-12-17T17:07:57+08:00",
         "status": "success",
         "source": "local_python",
         "raw_input": {
@@ -1416,8 +1416,8 @@
         "拒绝原因：本版仅支持欧式期权。美式期权存在提前行权问题，不能直接使用本版模型。"
       ],
       "actual_response": {
-        "request_id": "a080194a8c54",
-        "timestamp": "2026-12-17T11:45:01+08:00",
+        "request_id": "b5881addb761",
+        "timestamp": "2026-12-17T17:07:57+08:00",
         "status": "rejected",
         "kind": "unsupported",
         "message": "本版仅支持欧式期权。美式期权存在提前行权问题，不能直接使用本版模型。",
@@ -1448,7 +1448,7 @@
       "status": "pass"
     },
     {
-      "name": "HTML可访问且展示正确看跌公式和本地状态",
+      "name": "HTML可访问且展示正确看跌公式和规则对话标识",
       "status": "pass"
     },
     {

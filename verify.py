@@ -76,7 +76,7 @@ def main():
         status, body = request("/api/health")
         check("健康检查明确标注未接入AI、扣子请求为0", status == 200 and body.get("app") == app.APP_ID and body.get("ai_enabled") is False and body.get("coze_requests") == 0)
         status, html = request("/")
-        check("HTML可访问且展示正确看跌公式和本地状态", status == 200 and "Φ(−d2) − S·Φ(−d1)" in html and "大模型未接入" in html)
+        check("HTML可访问且展示正确看跌公式和规则对话标识", status == 200 and "Φ(−d2) − S·Φ(−d1)" in html and "规则对话助手" in html)
         status, body = request("/api/calculate", raw_bytes=b'{"spot":NaN}')
         check("非法JSON常量NaN被拒绝", status == 400 and body.get("kind") == "bad_request")
         status, body = request("/api/calculate", baseline, headers={"Content-Type": "text/plain"})

@@ -16,6 +16,7 @@ from engine import InputError, analyze, source_fingerprint
 from reference import reference_answers
 from report import render_report
 from test_engine import run_tests
+from dialogue import prepare, explain
 
 ROOT = pathlib.Path(__file__).resolve().parent
 LOG_LOCK = threading.Lock()
@@ -131,13 +132,26 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urlsplit(self.path).path
-        if path not in ("/api/calculate", "/api/tests"):
+        if path not in ("/api/calculate", "/api/tests", "/api/chat"):
             self.send_json(404, {"message": "没有此接口。"})
             return
         request_id = uuid.uuid4().hex[:12]
         raw = None
         try:
             raw = self.read_body()
+            dialogue_state = None
+            if path == "/api/chat":
+                if not isinstance(raw.get("state", {}), dict):
+                    raise InputError("对话状态格式无效。", kind="bad_request")
+                decision = prepare(raw.get("message"), raw.get("state", {}))
+                dialogue_state = decision["state"]
+                if decision["status"] != "ready":
+                    write_record({"request_id": request_id, "timestamp": timestamp(),
+                                  "source": "rule_based_dialogue", "dialogue": raw, "status": decision["status"]})
+                    self.send_json(200, decision)
+                    return
+                utterance = raw["message"]
+                raw = decision["parameters"]
             if path == "/api/tests":
                 if not TEST_LOCK.acquire(blocking=False):
                     self.send_json(409, {"message": "已有测试在运行，请稍候。"})
@@ -151,6 +165,13 @@ class Handler(BaseHTTPRequestHandler):
             record = {"request_id": request_id, "timestamp": timestamp(), "status": "success",
                       "source": "local_python", "raw_input": raw, "result": result}
             write_record(record)
+            if dialogue_state is not None:
+                record["state"] = dialogue_state
+                record["message"] = explain(record)
+                record["report_url"] = "/report/" + request_id
+                write_record({"request_id": uuid.uuid4().hex[:12], "timestamp": timestamp(),
+                              "source": "rule_based_dialogue", "status": "tool_called",
+                              "message": utterance, "tool_request_id": request_id, "state": dialogue_state})
             self.send_json(200, record)
         except InputError as error:
             record = {"request_id": request_id, "timestamp": timestamp(), "status": "rejected",

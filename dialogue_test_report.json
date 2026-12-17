@@ -1,0 +1,3104 @@
+{
+  "implementation": "deterministic_rules",
+  "model_calls": 0,
+  "scope": "规则对话实际HTTP验收，非大模型验收",
+  "passed": 14,
+  "records": [
+    {
+      "input": "无分红欧式看涨，现价100元，执行价105元，年化连续复利无风险利率2%，剩余半年，年化波动率25%。请计算。",
+      "response": {
+        "request_id": "54cb103917ee",
+        "timestamp": "2026-12-17T16:58:44+08:00",
+        "status": "success",
+        "source": "local_python",
+        "raw_input": {
+          "spot": 100.0,
+          "strike": 105.0,
+          "rate": 2.0,
+          "rate_unit": "percent",
+          "volatility": 25.0,
+          "volatility_unit": "percent",
+          "dividend_yield": 0,
+          "dividend_unit": "percent",
+          "exercise_style": "european",
+          "option_type": "call",
+          "maturity": 0.5,
+          "maturity_unit": "years"
+        },
+        "result": {
+          "parameters": {
+            "spot": 100.0,
+            "strike": 105.0,
+            "maturity": 0.5,
+            "rate": 0.02,
+            "volatility": 0.25,
+            "dividend_yield": 0.0,
+            "option_type": "call",
+            "exercise_style": "european"
+          },
+          "valuation": {
+            "price": 5.376620585926439,
+            "call_price": 5.376620585926439,
+            "put_price": 9.331853129589092,
+            "d1": -0.1310419573720359,
+            "d2": -0.3078186526686728,
+            "greeks": {
+              "delta": 0.4478710581892643,
+              "gamma": 0.022374647590537058,
+              "vega_per_1pct": 0.2796830948817133,
+              "theta_per_day": -0.021315855004665287,
+              "rho_per_1pct": 0.197052426165
+            },
+            "greek_units": {
+              "delta": "元/股价增加1元",
+              "gamma": "Delta/股价增加1元",
+              "vega_per_1pct": "元/波动率增加1个百分点",
+              "theta_per_day": "元/日历时间经过1天（局部近似）",
+              "rho_per_1pct": "元/年化利率增加1个百分点"
+            },
+            "boundary_note": null
+          },
+          "scenarios": [
+            {
+              "title": "股价变动 -10%",
+              "changed_field": "spot",
+              "changed_value": 90.0,
+              "price": 1.9954442877143883,
+              "price_change": -3.3811762982120506,
+              "change_pct": -62.88664495059296,
+              "parameters": {
+                "spot": 90.0,
+                "strike": 105.0,
+                "maturity": 0.5,
+                "rate": 0.02,
+                "volatility": 0.25,
+                "dividend_yield": 0.0,
+                "option_type": "call",
+                "exercise_style": "european"
+              }
+            },
+            {
+              "title": "波动率设为 40%",
+              "changed_field": "volatility",
+              "changed_value": 0.4,
+              "price": 9.598036636850416,
+              "price_change": 4.2214160509239775,
+              "change_pct": 78.51430063660688,
+              "parameters": {
+                "spot": 100.0,
+                "strike": 105.0,
+                "maturity": 0.5,
+                "rate": 0.02,
+                "volatility": 0.4,
+                "dividend_yield": 0.0,
+                "option_type": "call",
+                "exercise_style": "european"
+              }
+            },
+            {
+              "title": "利率变动 +100 bp",
+              "changed_field": "rate",
+              "changed_value": 0.03,
+              "price": 5.575976644070288,
+              "price_change": 0.1993560581438487,
+              "change_pct": 3.7078319914496616,
+              "parameters": {
+                "spot": 100.0,
+                "strike": 105.0,
+                "maturity": 0.5,
+                "rate": 0.03,
+                "volatility": 0.25,
+                "dividend_yield": 0.0,
+                "option_type": "call",
+                "exercise_style": "european"
+              }
+            }
+          ],
+          "checks": [
+            {
+              "name": "输入合法性与模型范围",
+              "status": "pass",
+              "detail": "欧式、无分红；参数及单位已校验。"
+            },
+            {
+              "name": "无套利价格边界",
+              "status": "pass",
+              "detail": "0 ≤ 价格 ≤ 100",
+              "lower": 0.0,
+              "upper": 100.0
+            },
+            {
+              "name": "看涨看跌平价",
+              "status": "pass",
+              "detail": "残差 -7.11e-15；双方价格由同一模型生成，属于内部一致性检查。",
+              "residual": -7.105427357601002e-15
+            },
+            {
+              "name": "情景变化方向",
+              "status": "pass",
+              "detail": "分别检查股价、波动率和利率的单因素敏感性方向；波动率使用目标水平，利率100 bp等于1个百分点。"
+            },
+            {
+              "name": "CRR 二叉树交叉验证",
+              "status": "pass",
+              "detail": "1000 步绝对误差 0.00141247 元，阈值 0.0268831 元。步数增加不保证误差单调下降。"
+            }
+          ],
+          "cross_validation": {
+            "rows": [
+              {
+                "steps": 200,
+                "price": 5.370768084258478,
+                "absolute_error": 0.005852501667960475
+              },
+              {
+                "steps": 500,
+                "price": 5.375160155603568,
+                "absolute_error": 0.0014604303228704651
+              },
+              {
+                "steps": 1000,
+                "price": 5.3780330554353135,
+                "absolute_error": 0.0014124695088746364
+              }
+            ],
+            "tolerance": 0.026883102929632197,
+            "status": "pass",
+            "detail": "1000 步绝对误差 0.00141247 元，阈值 0.0268831 元。步数增加不保证误差单调下降。"
+          },
+          "curve": [
+            {
+              "spot": 60.0,
+              "price": 0.0035978410496255164
+            },
+            {
+              "spot": 62.0,
+              "price": 0.007061501857399594
+            },
+            {
+              "spot": 64.0,
+              "price": 0.013181696049264419
+            },
+            {
+              "spot": 66.0,
+              "price": 0.02350197117020536
+            },
+            {
+              "spot": 68.0,
+              "price": 0.040174296671880105
+            },
+            {
+              "spot": 70.0,
+              "price": 0.06606811818283775
+            },
+            {
+              "spot": 72.0,
+              "price": 0.10485294651863186
+            },
+            {
+              "spot": 74.0,
+              "price": 0.1610400038999904
+            },
+            {
+              "spot": 76.0,
+              "price": 0.2399714066595715
+            },
+            {
+              "spot": 78.0,
+              "price": 0.347750247531331
+            },
+            {
+              "spot": 80.0,
+              "price": 0.4911110144628834
+            },
+            {
+              "spot": 82.0,
+              "price": 0.6772361136609897
+            },
+            {
+              "spot": 84.0,
+              "price": 0.9135299188074004
+            },
+            {
+              "spot": 86.0,
+              "price": 1.2073659852294583
+            },
+            {
+              "spot": 88.0,
+              "price": 1.565825374323964
+            },
+            {
+              "spot": 90.0,
+              "price": 1.9954442877143883
+            },
+            {
+              "spot": 92.0,
+              "price": 2.5019875771469344
+            },
+            {
+              "spot": 94.0,
+              "price": 3.090261572997573
+            },
+            {
+              "spot": 96.0,
+              "price": 3.7639755944723383
+            },
+            {
+              "spot": 98.0,
+              "price": 4.525657036044144
+            },
+            {
+              "spot": 100.0,
+              "price": 5.376620585926439
+            },
+            {
+              "spot": 102.0,
+              "price": 6.316988334307574
+            },
+            {
+              "spot": 104.0,
+              "price": 7.345754545288685
+            },
+            {
+              "spot": 106.0,
+              "price": 8.460886829708613
+            },
+            {
+              "spot": 108.0,
+              "price": 9.659454374072624
+            },
+            {
+              "spot": 110.0,
+              "price": 10.937773664418387
+            },
+            {
+              "spot": 112.0,
+              "price": 12.291562639801711
+            },
+            {
+              "spot": 114.0,
+              "price": 13.716095232588884
+            },
+            {
+              "spot": 116.0,
+              "price": 15.206349611254325
+            },
+            {
+              "spot": 118.0,
+              "price": 16.75714496051782
+            },
+            {
+              "spot": 120.0,
+              "price": 18.363263166371638
+            },
+            {
+              "spot": 122.0,
+              "price": 20.019553207538692
+            },
+            {
+              "spot": 124.0,
+              "price": 21.72101731363898
+            },
+            {
+              "spot": 126.0,
+              "price": 23.46287899020834
+            },
+            {
+              "spot": 128.0,
+              "price": 25.240633815811094
+            },
+            {
+              "spot": 130.0,
+              "price": 27.05008449231474
+            },
+            {
+              "spot": 132.0,
+              "price": 28.887361996442166
+            },
+            {
+              "spot": 134.0,
+              "price": 30.74893486862078
+            },
+            {
+              "spot": 136.0,
+              "price": 32.6316087178063
+            },
+            {
+              "spot": 138.0,
+              "price": 34.53251795274383
+            },
+            {
+              "spot": 140.0,
+              "price": 36.44911160323625
+            }
+          ],
+          "interpretation": [
+            "模型给出的理论看涨期权价值为 5.3766206 元/单位标的，不含合约乘数、交易费用或买卖价差。",
+            "股价下降通常降低看涨期权价值。",
+            "提高波动率通常提高欧式期权价值；Greeks 是其他条件不变时的局部敏感性，不能代替大幅冲击的重新定价。",
+            "假设股价服从几何布朗运动、利率和波动率恒定、无分红、可连续对冲且市场无摩擦。历史或主观波动率不是未来波动率的保证。"
+          ],
+          "scenario_settings": {
+            "spot_change_pct": -10.0,
+            "volatility_target_pct": 40.0,
+            "rate_shift_bp": 100.0
+          },
+          "approximation_comparison": {
+            "rows": [
+              {
+                "scenario": "股价变动 -10%",
+                "method": "Delta 一阶近似",
+                "formula": "ΔV ≈ Delta × ΔS",
+                "estimated_change": -4.478710581892643,
+                "estimated_price": 0.897910004033796,
+                "actual_change": -3.3811762982120506,
+                "absolute_error": 1.0975342836805924
+              },
+              {
+                "scenario": "股价变动 -10%",
+                "method": "Delta＋Gamma 二阶近似",
+                "formula": "ΔV ≈ Delta × ΔS + ½ × Gamma × (ΔS)²",
+                "estimated_change": -3.35997820236579,
+                "estimated_price": 2.016642383560649,
+                "actual_change": -3.3811762982120506,
+                "absolute_error": 0.021198095846260756
+              },
+              {
+                "scenario": "股价变动 -10%",
+                "method": "完整重新定价",
+                "formula": "ΔV = V(情景参数) − V(基准参数)",
+                "estimated_change": -3.3811762982120506,
+                "estimated_price": 1.9954442877143883,
+                "actual_change": -3.3811762982120506,
+                "absolute_error": 0.0
+              },
+              {
+                "scenario": "波动率设为 40%",
+                "method": "Vega 一阶近似",
+                "formula": "ΔV ≈ Vega(每百分点) × 波动率变化(百分点)",
+                "estimated_change": 4.1952464232257,
+                "estimated_price": 9.57186700915214,
+                "actual_change": 4.2214160509239775,
+                "absolute_error": 0.026169627698277687
+              },
+              {
+                "scenario": "利率变动 +100 bp",
+                "method": "Rho 一阶近似",
+                "formula": "ΔV ≈ Rho(每百分点) × 利率变化(百分点)",
+                "estimated_change": 0.19705242616499996,
+                "estimated_price": 5.573673012091438,
+                "actual_change": 0.1993560581438487,
+                "absolute_error": 0.0023036319788487525
+              }
+            ],
+            "note": "本次股价冲击下，加入Gamma后的二阶近似更接近完整重新定价；该结论不保证对其他参数或冲击同样成立。",
+            "caveat": "各情景只改变一个因素。近似价格可能为负或越过无套利边界，保留原始近似值以展示误差，不截断为合法模型价格。"
+          },
+          "formulas": {
+            "d1": "[ln(S/K) + (r + σ²/2)T] / (σ√T)",
+            "d2": "d1 − σ√T",
+            "call": "C = S·Φ(d1) − K·exp(−rT)·Φ(d2)",
+            "put": "P = K·exp(−rT)·Φ(−d2) − S·Φ(−d1)",
+            "parity": "C − P = S − K·exp(−rT)"
+          },
+          "data_source": "用户手工输入的教学参数；未获取实时行情。",
+          "model": "Black–Scholes（欧式、无分红）",
+          "ai_enabled": false,
+          "engine_version": "ea0a6b36c32f",
+          "overall_status": "pass"
+        },
+        "state": {
+          "spot": 100.0,
+          "strike": 105.0,
+          "rate": 2.0,
+          "rate_unit": "percent",
+          "volatility": 25.0,
+          "volatility_unit": "percent",
+          "rate_convention": "continuous",
+          "dividend_yield": 0,
+          "dividend_unit": "percent",
+          "exercise_style": "european",
+          "option_type": "call",
+          "maturity": 0.5,
+          "maturity_unit": "years"
+        },
+        "message": "理论价格为 5.37662059 元/单位标的。\n参数来自本轮确认和已确认的上下文，数值由 Python Black–Scholes 计算。\n核查结果：输入合法性与模型范围 pass；无套利价格边界 pass；看涨看跌平价 pass；情景变化方向 pass；CRR 二叉树交叉验证 pass。\n模型给出的理论看涨期权价值为 5.3766206 元/单位标的，不含合约乘数、交易费用或买卖价差。\n股价下降通常降低看涨期权价值。\n提高波动率通常提高欧式期权价值；Greeks 是其他条件不变时的局部敏感性，不能代替大幅冲击的重新定价。\n假设股价服从几何布朗运动、利率和波动率恒定、无分红、可连续对冲且市场无摩擦。历史或主观波动率不是未来波动率的保证。\n完整参数、Greeks、情景与计算依据请查看下方分析和本次报告。情景为单因素独立比较，未指定的冲击采用界面教学设定。",
+        "report_url": "/report/54cb103917ee"
+      }
+    },
+    {
+      "input": "无分红欧式看涨，现价100元，执行价105元，年化连续复利无风险利率2%。",
+      "response": {
+        "status": "need_input",
+        "state": {
+          "spot": 100.0,
+          "strike": 105.0,
+          "rate": 2.0,
+          "rate_unit": "percent",
+          "rate_convention": "continuous",
+          "dividend_yield": 0,
+          "dividend_unit": "percent",
+          "exercise_style": "european",
+          "option_type": "call"
+        },
+        "missing": [
+          "maturity",
+          "volatility",
+          "maturity_unit",
+          "volatility_unit"
+        ],
+        "message": "请补充或确认剩余期限、波动率、期限单位、波动率单位。百分数请带%，例如25%。"
+      }
+    },
+    {
+      "input": "还剩半年，年化波动率25%。",
+      "response": {
+        "request_id": "34f66b0481ed",
+        "timestamp": "2026-12-17T16:58:44+08:00",
+        "status": "success",
+        "source": "local_python",
+        "raw_input": {
+          "spot": 100.0,
+          "strike": 105.0,
+          "rate": 2.0,
+          "rate_unit": "percent",
+          "dividend_yield": 0,
+          "dividend_unit": "percent",
+          "exercise_style": "european",
+          "option_type": "call",
+          "volatility": 25.0,
+          "volatility_unit": "percent",
+          "maturity": 0.5,
+          "maturity_unit": "years"
+        },
+        "result": {
+          "parameters": {
+            "spot": 100.0,
+            "strike": 105.0,
+            "maturity": 0.5,
+            "rate": 0.02,
+            "volatility": 0.25,
+            "dividend_yield": 0.0,
+            "option_type": "call",
+            "exercise_style": "european"
+          },
+          "valuation": {
+            "price": 5.376620585926439,
+            "call_price": 5.376620585926439,
+            "put_price": 9.331853129589092,
+            "d1": -0.1310419573720359,
+            "d2": -0.3078186526686728,
+            "greeks": {
+              "delta": 0.4478710581892643,
+              "gamma": 0.022374647590537058,
+              "vega_per_1pct": 0.2796830948817133,
+              "theta_per_day": -0.021315855004665287,
+              "rho_per_1pct": 0.197052426165
+            },
+            "greek_units": {
+              "delta": "元/股价增加1元",
+              "gamma": "Delta/股价增加1元",
+              "vega_per_1pct": "元/波动率增加1个百分点",
+              "theta_per_day": "元/日历时间经过1天（局部近似）",
+              "rho_per_1pct": "元/年化利率增加1个百分点"
+            },
+            "boundary_note": null
+          },
+          "scenarios": [
+            {
+              "title": "股价变动 -10%",
+              "changed_field": "spot",
+              "changed_value": 90.0,
+              "price": 1.9954442877143883,
+              "price_change": -3.3811762982120506,
+              "change_pct": -62.88664495059296,
+              "parameters": {
+                "spot": 90.0,
+                "strike": 105.0,
+                "maturity": 0.5,
+                "rate": 0.02,
+                "volatility": 0.25,
+                "dividend_yield": 0.0,
+                "option_type": "call",
+                "exercise_style": "european"
+              }
+            },
+            {
+              "title": "波动率设为 40%",
+              "changed_field": "volatility",
+              "changed_value": 0.4,
+              "price": 9.598036636850416,
+              "price_change": 4.2214160509239775,
+              "change_pct": 78.51430063660688,
+              "parameters": {
+                "spot": 100.0,
+                "strike": 105.0,
+                "maturity": 0.5,
+                "rate": 0.02,
+                "volatility": 0.4,
+                "dividend_yield": 0.0,
+                "option_type": "call",
+                "exercise_style": "european"
+              }
+            },
+            {
+              "title": "利率变动 +100 bp",
+              "changed_field": "rate",
+              "changed_value": 0.03,
+              "price": 5.575976644070288,
+              "price_change": 0.1993560581438487,
+              "change_pct": 3.7078319914496616,
+              "parameters": {
+                "spot": 100.0,
+                "strike": 105.0,
+                "maturity": 0.5,
+                "rate": 0.03,
+                "volatility": 0.25,
+                "dividend_yield": 0.0,
+                "option_type": "call",
+                "exercise_style": "european"
+              }
+            }
+          ],
+          "checks": [
+            {
+              "name": "输入合法性与模型范围",
+              "status": "pass",
+              "detail": "欧式、无分红；参数及单位已校验。"
+            },
+            {
+              "name": "无套利价格边界",
+              "status": "pass",
+              "detail": "0 ≤ 价格 ≤ 100",
+              "lower": 0.0,
+              "upper": 100.0
+            },
+            {
+              "name": "看涨看跌平价",
+              "status": "pass",
+              "detail": "残差 -7.11e-15；双方价格由同一模型生成，属于内部一致性检查。",
+              "residual": -7.105427357601002e-15
+            },
+            {
+              "name": "情景变化方向",
+              "status": "pass",
+              "detail": "分别检查股价、波动率和利率的单因素敏感性方向；波动率使用目标水平，利率100 bp等于1个百分点。"
+            },
+            {
+              "name": "CRR 二叉树交叉验证",
+              "status": "pass",
+              "detail": "1000 步绝对误差 0.00141247 元，阈值 0.0268831 元。步数增加不保证误差单调下降。"
+            }
+          ],
+          "cross_validation": {
+            "rows": [
+              {
+                "steps": 200,
+                "price": 5.370768084258478,
+                "absolute_error": 0.005852501667960475
+              },
+              {
+                "steps": 500,
+                "price": 5.375160155603568,
+                "absolute_error": 0.0014604303228704651
+              },
+              {
+                "steps": 1000,
+                "price": 5.3780330554353135,
+                "absolute_error": 0.0014124695088746364
+              }
+            ],
+            "tolerance": 0.026883102929632197,
+            "status": "pass",
+            "detail": "1000 步绝对误差 0.00141247 元，阈值 0.0268831 元。步数增加不保证误差单调下降。"
+          },
+          "curve": [
+            {
+              "spot": 60.0,
+              "price": 0.0035978410496255164
+            },
+            {
+              "spot": 62.0,
+              "price": 0.007061501857399594
+            },
+            {
+              "spot": 64.0,
+              "price": 0.013181696049264419
+            },
+            {
+              "spot": 66.0,
+              "price": 0.02350197117020536
+            },
+            {
+              "spot": 68.0,
+              "price": 0.040174296671880105
+            },
+            {
+              "spot": 70.0,
+              "price": 0.06606811818283775
+            },
+            {
+              "spot": 72.0,
+              "price": 0.10485294651863186
+            },
+            {
+              "spot": 74.0,
+              "price": 0.1610400038999904
+            },
+            {
+              "spot": 76.0,
+              "price": 0.2399714066595715
+            },
+            {
+              "spot": 78.0,
+              "price": 0.347750247531331
+            },
+            {
+              "spot": 80.0,
+              "price": 0.4911110144628834
+            },
+            {
+              "spot": 82.0,
+              "price": 0.6772361136609897
+            },
+            {
+              "spot": 84.0,
+              "price": 0.9135299188074004
+            },
+            {
+              "spot": 86.0,
+              "price": 1.2073659852294583
+            },
+            {
+              "spot": 88.0,
+              "price": 1.565825374323964
+            },
+            {
+              "spot": 90.0,
+              "price": 1.9954442877143883
+            },
+            {
+              "spot": 92.0,
+              "price": 2.5019875771469344
+            },
+            {
+              "spot": 94.0,
+              "price": 3.090261572997573
+            },
+            {
+              "spot": 96.0,
+              "price": 3.7639755944723383
+            },
+            {
+              "spot": 98.0,
+              "price": 4.525657036044144
+            },
+            {
+              "spot": 100.0,
+              "price": 5.376620585926439
+            },
+            {
+              "spot": 102.0,
+              "price": 6.316988334307574
+            },
+            {
+              "spot": 104.0,
+              "price": 7.345754545288685
+            },
+            {
+              "spot": 106.0,
+              "price": 8.460886829708613
+            },
+            {
+              "spot": 108.0,
+              "price": 9.659454374072624
+            },
+            {
+              "spot": 110.0,
+              "price": 10.937773664418387
+            },
+            {
+              "spot": 112.0,
+              "price": 12.291562639801711
+            },
+            {
+              "spot": 114.0,
+              "price": 13.716095232588884
+            },
+            {
+              "spot": 116.0,
+              "price": 15.206349611254325
+            },
+            {
+              "spot": 118.0,
+              "price": 16.75714496051782
+            },
+            {
+              "spot": 120.0,
+              "price": 18.363263166371638
+            },
+            {
+              "spot": 122.0,
+              "price": 20.019553207538692
+            },
+            {
+              "spot": 124.0,
+              "price": 21.72101731363898
+            },
+            {
+              "spot": 126.0,
+              "price": 23.46287899020834
+            },
+            {
+              "spot": 128.0,
+              "price": 25.240633815811094
+            },
+            {
+              "spot": 130.0,
+              "price": 27.05008449231474
+            },
+            {
+              "spot": 132.0,
+              "price": 28.887361996442166
+            },
+            {
+              "spot": 134.0,
+              "price": 30.74893486862078
+            },
+            {
+              "spot": 136.0,
+              "price": 32.6316087178063
+            },
+            {
+              "spot": 138.0,
+              "price": 34.53251795274383
+            },
+            {
+              "spot": 140.0,
+              "price": 36.44911160323625
+            }
+          ],
+          "interpretation": [
+            "模型给出的理论看涨期权价值为 5.3766206 元/单位标的，不含合约乘数、交易费用或买卖价差。",
+            "股价下降通常降低看涨期权价值。",
+            "提高波动率通常提高欧式期权价值；Greeks 是其他条件不变时的局部敏感性，不能代替大幅冲击的重新定价。",
+            "假设股价服从几何布朗运动、利率和波动率恒定、无分红、可连续对冲且市场无摩擦。历史或主观波动率不是未来波动率的保证。"
+          ],
+          "scenario_settings": {
+            "spot_change_pct": -10.0,
+            "volatility_target_pct": 40.0,
+            "rate_shift_bp": 100.0
+          },
+          "approximation_comparison": {
+            "rows": [
+              {
+                "scenario": "股价变动 -10%",
+                "method": "Delta 一阶近似",
+                "formula": "ΔV ≈ Delta × ΔS",
+                "estimated_change": -4.478710581892643,
+                "estimated_price": 0.897910004033796,
+                "actual_change": -3.3811762982120506,
+                "absolute_error": 1.0975342836805924
+              },
+              {
+                "scenario": "股价变动 -10%",
+                "method": "Delta＋Gamma 二阶近似",
+                "formula": "ΔV ≈ Delta × ΔS + ½ × Gamma × (ΔS)²",
+                "estimated_change": -3.35997820236579,
+                "estimated_price": 2.016642383560649,
+                "actual_change": -3.3811762982120506,
+                "absolute_error": 0.021198095846260756
+              },
+              {
+                "scenario": "股价变动 -10%",
+                "method": "完整重新定价",
+                "formula": "ΔV = V(情景参数) − V(基准参数)",
+                "estimated_change": -3.3811762982120506,
+                "estimated_price": 1.9954442877143883,
+                "actual_change": -3.3811762982120506,
+                "absolute_error": 0.0
+              },
+              {
+                "scenario": "波动率设为 40%",
+                "method": "Vega 一阶近似",
+                "formula": "ΔV ≈ Vega(每百分点) × 波动率变化(百分点)",
+                "estimated_change": 4.1952464232257,
+                "estimated_price": 9.57186700915214,
+                "actual_change": 4.2214160509239775,
+                "absolute_error": 0.026169627698277687
+              },
+              {
+                "scenario": "利率变动 +100 bp",
+                "method": "Rho 一阶近似",
+                "formula": "ΔV ≈ Rho(每百分点) × 利率变化(百分点)",
+                "estimated_change": 0.19705242616499996,
+                "estimated_price": 5.573673012091438,
+                "actual_change": 0.1993560581438487,
+                "absolute_error": 0.0023036319788487525
+              }
+            ],
+            "note": "本次股价冲击下，加入Gamma后的二阶近似更接近完整重新定价；该结论不保证对其他参数或冲击同样成立。",
+            "caveat": "各情景只改变一个因素。近似价格可能为负或越过无套利边界，保留原始近似值以展示误差，不截断为合法模型价格。"
+          },
+          "formulas": {
+            "d1": "[ln(S/K) + (r + σ²/2)T] / (σ√T)",
+            "d2": "d1 − σ√T",
+            "call": "C = S·Φ(d1) − K·exp(−rT)·Φ(d2)",
+            "put": "P = K·exp(−rT)·Φ(−d2) − S·Φ(−d1)",
+            "parity": "C − P = S − K·exp(−rT)"
+          },
+          "data_source": "用户手工输入的教学参数；未获取实时行情。",
+          "model": "Black–Scholes（欧式、无分红）",
+          "ai_enabled": false,
+          "engine_version": "ea0a6b36c32f",
+          "overall_status": "pass"
+        },
+        "state": {
+          "spot": 100.0,
+          "strike": 105.0,
+          "rate": 2.0,
+          "rate_unit": "percent",
+          "rate_convention": "continuous",
+          "dividend_yield": 0,
+          "dividend_unit": "percent",
+          "exercise_style": "european",
+          "option_type": "call",
+          "volatility": 25.0,
+          "volatility_unit": "percent",
+          "maturity": 0.5,
+          "maturity_unit": "years"
+        },
+        "message": "理论价格为 5.37662059 元/单位标的。\n参数来自本轮确认和已确认的上下文，数值由 Python Black–Scholes 计算。\n核查结果：输入合法性与模型范围 pass；无套利价格边界 pass；看涨看跌平价 pass；情景变化方向 pass；CRR 二叉树交叉验证 pass。\n模型给出的理论看涨期权价值为 5.3766206 元/单位标的，不含合约乘数、交易费用或买卖价差。\n股价下降通常降低看涨期权价值。\n提高波动率通常提高欧式期权价值；Greeks 是其他条件不变时的局部敏感性，不能代替大幅冲击的重新定价。\n假设股价服从几何布朗运动、利率和波动率恒定、无分红、可连续对冲且市场无摩擦。历史或主观波动率不是未来波动率的保证。\n完整参数、Greeks、情景与计算依据请查看下方分析和本次报告。情景为单因素独立比较，未指定的冲击采用界面教学设定。",
+        "report_url": "/report/34f66b0481ed"
+      }
+    },
+    {
+      "input": "波动率改为40%，其他不变。",
+      "response": {
+        "request_id": "ea92ca150bf8",
+        "timestamp": "2026-12-17T16:58:44+08:00",
+        "status": "success",
+        "source": "local_python",
+        "raw_input": {
+          "spot": 100.0,
+          "strike": 105.0,
+          "rate": 2.0,
+          "rate_unit": "percent",
+          "dividend_yield": 0,
+          "dividend_unit": "percent",
+          "exercise_style": "european",
+          "option_type": "call",
+          "volatility": 40.0,
+          "maturity": 0.5,
+          "maturity_unit": "years",
+          "volatility_unit": "percent"
+        },
+        "result": {
+          "parameters": {
+            "spot": 100.0,
+            "strike": 105.0,
+            "maturity": 0.5,
+            "rate": 0.02,
+            "volatility": 0.4,
+            "dividend_yield": 0.0,
+            "option_type": "call",
+            "exercise_style": "european"
+          },
+          "valuation": {
+            "price": 9.598036636850416,
+            "call_price": 9.598036636850416,
+            "put_price": 13.55326918051307,
+            "d1": 0.00427741559958808,
+            "d2": -0.27856529687503095,
+            "greeks": {
+              "delta": 0.5017064367299475,
+              "gamma": 0.014104610557121987,
+              "vega_per_1pct": 0.28209221114243976,
+              "theta_per_day": -0.03313737146964514,
+              "rho_per_1pct": 0.20286303518072166
+            },
+            "greek_units": {
+              "delta": "元/股价增加1元",
+              "gamma": "Delta/股价增加1元",
+              "vega_per_1pct": "元/波动率增加1个百分点",
+              "theta_per_day": "元/日历时间经过1天（局部近似）",
+              "rho_per_1pct": "元/年化利率增加1个百分点"
+            },
+            "boundary_note": null
+          },
+          "scenarios": [
+            {
+              "title": "股价变动 -10%",
+              "changed_field": "spot",
+              "changed_value": 90.0,
+              "price": 5.303129415903573,
+              "price_change": -4.294907220946843,
+              "change_pct": -44.74776856401136,
+              "parameters": {
+                "spot": 90.0,
+                "strike": 105.0,
+                "maturity": 0.5,
+                "rate": 0.02,
+                "volatility": 0.4,
+                "dividend_yield": 0.0,
+                "option_type": "call",
+                "exercise_style": "european"
+              }
+            },
+            {
+              "title": "波动率设为 40%",
+              "changed_field": "volatility",
+              "changed_value": 0.4,
+              "price": 9.598036636850416,
+              "price_change": 0.0,
+              "change_pct": 0.0,
+              "parameters": {
+                "spot": 100.0,
+                "strike": 105.0,
+                "maturity": 0.5,
+                "rate": 0.02,
+                "volatility": 0.4,
+                "dividend_yield": 0.0,
+                "option_type": "call",
+                "exercise_style": "european"
+              }
+            },
+            {
+              "title": "利率变动 +100 bp",
+              "changed_field": "rate",
+              "changed_value": 0.03,
+              "price": 9.80215340993292,
+              "price_change": 0.20411677308250376,
+              "change_pct": 2.1266513226134487,
+              "parameters": {
+                "spot": 100.0,
+                "strike": 105.0,
+                "maturity": 0.5,
+                "rate": 0.03,
+                "volatility": 0.4,
+                "dividend_yield": 0.0,
+                "option_type": "call",
+                "exercise_style": "european"
+              }
+            }
+          ],
+          "checks": [
+            {
+              "name": "输入合法性与模型范围",
+              "status": "pass",
+              "detail": "欧式、无分红；参数及单位已校验。"
+            },
+            {
+              "name": "无套利价格边界",
+              "status": "pass",
+              "detail": "0 ≤ 价格 ≤ 100",
+              "lower": 0.0,
+              "upper": 100.0
+            },
+            {
+              "name": "看涨看跌平价",
+              "status": "pass",
+              "detail": "残差 -7.11e-15；双方价格由同一模型生成，属于内部一致性检查。",
+              "residual": -7.105427357601002e-15
+            },
+            {
+              "name": "情景变化方向",
+              "status": "pass",
+              "detail": "分别检查股价、波动率和利率的单因素敏感性方向；波动率使用目标水平，利率100 bp等于1个百分点。"
+            },
+            {
+              "name": "CRR 二叉树交叉验证",
+              "status": "pass",
+              "detail": "1000 步绝对误差 0.00159763 元，阈值 0.0479902 元。步数增加不保证误差单调下降。"
+            }
+          ],
+          "cross_validation": {
+            "rows": [
+              {
+                "steps": 200,
+                "price": 9.602901964169813,
+                "absolute_error": 0.004865327319397039
+              },
+              {
+                "steps": 500,
+                "price": 9.595274456112474,
+                "absolute_error": 0.0027621807379425434
+              },
+              {
+                "steps": 1000,
+                "price": 9.599634266598704,
+                "absolute_error": 0.0015976297482875879
+              }
+            ],
+            "tolerance": 0.047990183184252085,
+            "status": "pass",
+            "detail": "1000 步绝对误差 0.00159763 元，阈值 0.0479902 元。步数增加不保证误差单调下降。"
+          },
+          "curve": [
+            {
+              "spot": 60.0,
+              "price": 0.218846103193429
+            },
+            {
+              "spot": 62.0,
+              "price": 0.3002658608764377
+            },
+            {
+              "spot": 64.0,
+              "price": 0.4036723857038216
+            },
+            {
+              "spot": 66.0,
+              "price": 0.532646153992367
+            },
+            {
+              "spot": 68.0,
+              "price": 0.6908609722116639
+            },
+            {
+              "spot": 70.0,
+              "price": 0.8820116688238491
+            },
+            {
+              "spot": 72.0,
+              "price": 1.1097416110204898
+            },
+            {
+              "spot": 74.0,
+              "price": 1.3775729907762209
+            },
+            {
+              "spot": 76.0,
+              "price": 1.6888423951350084
+            },
+            {
+              "spot": 78.0,
+              "price": 2.0466436574913693
+            },
+            {
+              "spot": 80.0,
+              "price": 2.453779430999532
+            },
+            {
+              "spot": 82.0,
+              "price": 2.9127223752351625
+            },
+            {
+              "spot": 84.0,
+              "price": 3.425586336167239
+            },
+            {
+              "spot": 86.0,
+              "price": 3.994107450621609
+            },
+            {
+              "spot": 88.0,
+              "price": 4.619634733603746
+            },
+            {
+              "spot": 90.0,
+              "price": 5.303129415903573
+            },
+            {
+              "spot": 92.0,
+              "price": 6.045172089696088
+            },
+            {
+              "spot": 94.0,
+              "price": 6.845976585975478
+            },
+            {
+              "spot": 96.0,
+              "price": 7.7054094410355205
+            },
+            {
+              "spot": 98.0,
+              "price": 8.623013799433103
+            },
+            {
+              "spot": 100.0,
+              "price": 9.598036636850416
+            },
+            {
+              "spot": 102.0,
+              "price": 10.629458257060776
+            },
+            {
+              "spot": 104.0,
+              "price": 11.716023112620931
+            },
+            {
+              "spot": 106.0,
+              "price": 12.856271109917571
+            },
+            {
+              "spot": 108.0,
+              "price": 14.048568678095222
+            },
+            {
+              "spot": 110.0,
+              "price": 15.29113900191031
+            },
+            {
+              "spot": 112.0,
+              "price": 16.5820909357938
+            },
+            {
+              "spot": 114.0,
+              "price": 17.91944622673698
+            },
+            {
+              "spot": 116.0,
+              "price": 19.301164774548226
+            },
+            {
+              "spot": 118.0,
+              "price": 20.725167748022315
+            },
+            {
+              "spot": 120.0,
+              "price": 22.189358453872188
+            },
+            {
+              "spot": 122.0,
+              "price": 23.691640921768226
+            },
+            {
+              "spot": 124.0,
+              "price": 25.229936223859397
+            },
+            {
+              "spot": 126.0,
+              "price": 26.802196591397035
+            },
+            {
+              "spot": 128.0,
+              "price": 28.406417425459097
+            },
+            {
+              "spot": 130.0,
+              "price": 30.04064732432215
+            },
+            {
+              "spot": 132.0,
+              "price": 31.70299626785561
+            },
+            {
+              "spot": 134.0,
+              "price": 33.391642110523094
+            },
+            {
+              "spot": 136.0,
+              "price": 35.1048355402379
+            },
+            {
+              "spot": 138.0,
+              "price": 36.840903661430275
+            },
+            {
+              "spot": 140.0,
+              "price": 38.59825235815873
+            }
+          ],
+          "interpretation": [
+            "模型给出的理论看涨期权价值为 9.5980366 元/单位标的，不含合约乘数、交易费用或买卖价差。",
+            "股价下降通常降低看涨期权价值。",
+            "提高波动率通常提高欧式期权价值；Greeks 是其他条件不变时的局部敏感性，不能代替大幅冲击的重新定价。",
+            "假设股价服从几何布朗运动、利率和波动率恒定、无分红、可连续对冲且市场无摩擦。历史或主观波动率不是未来波动率的保证。"
+          ],
+          "scenario_settings": {
+            "spot_change_pct": -10.0,
+            "volatility_target_pct": 40.0,
+            "rate_shift_bp": 100.0
+          },
+          "approximation_comparison": {
+            "rows": [
+              {
+                "scenario": "股价变动 -10%",
+                "method": "Delta 一阶近似",
+                "formula": "ΔV ≈ Delta × ΔS",
+                "estimated_change": -5.017064367299476,
+                "estimated_price": 4.580972269550941,
+                "actual_change": -4.294907220946843,
+                "absolute_error": 0.7221571463526324
+              },
+              {
+                "scenario": "股价变动 -10%",
+                "method": "Delta＋Gamma 二阶近似",
+                "formula": "ΔV ≈ Delta × ΔS + ½ × Gamma × (ΔS)²",
+                "estimated_change": -4.311833839443376,
+                "estimated_price": 5.28620279740704,
+                "actual_change": -4.294907220946843,
+                "absolute_error": 0.016926618496532875
+              },
+              {
+                "scenario": "股价变动 -10%",
+                "method": "完整重新定价",
+                "formula": "ΔV = V(情景参数) − V(基准参数)",
+                "estimated_change": -4.294907220946843,
+                "estimated_price": 5.303129415903573,
+                "actual_change": -4.294907220946843,
+                "absolute_error": 0.0
+              },
+              {
+                "scenario": "波动率设为 40%",
+                "method": "Vega 一阶近似",
+                "formula": "ΔV ≈ Vega(每百分点) × 波动率变化(百分点)",
+                "estimated_change": 0.0,
+                "estimated_price": 9.598036636850416,
+                "actual_change": 0.0,
+                "absolute_error": 0.0
+              },
+              {
+                "scenario": "利率变动 +100 bp",
+                "method": "Rho 一阶近似",
+                "formula": "ΔV ≈ Rho(每百分点) × 利率变化(百分点)",
+                "estimated_change": 0.20286303518072163,
+                "estimated_price": 9.800899672031138,
+                "actual_change": 0.20411677308250376,
+                "absolute_error": 0.001253737901782126
+              }
+            ],
+            "note": "本次股价冲击下，加入Gamma后的二阶近似更接近完整重新定价；该结论不保证对其他参数或冲击同样成立。",
+            "caveat": "各情景只改变一个因素。近似价格可能为负或越过无套利边界，保留原始近似值以展示误差，不截断为合法模型价格。"
+          },
+          "formulas": {
+            "d1": "[ln(S/K) + (r + σ²/2)T] / (σ√T)",
+            "d2": "d1 − σ√T",
+            "call": "C = S·Φ(d1) − K·exp(−rT)·Φ(d2)",
+            "put": "P = K·exp(−rT)·Φ(−d2) − S·Φ(−d1)",
+            "parity": "C − P = S − K·exp(−rT)"
+          },
+          "data_source": "用户手工输入的教学参数；未获取实时行情。",
+          "model": "Black–Scholes（欧式、无分红）",
+          "ai_enabled": false,
+          "engine_version": "ea0a6b36c32f",
+          "overall_status": "pass"
+        },
+        "state": {
+          "spot": 100.0,
+          "strike": 105.0,
+          "rate": 2.0,
+          "rate_unit": "percent",
+          "rate_convention": "continuous",
+          "dividend_yield": 0,
+          "dividend_unit": "percent",
+          "exercise_style": "european",
+          "option_type": "call",
+          "volatility": 40.0,
+          "maturity": 0.5,
+          "maturity_unit": "years",
+          "volatility_unit": "percent"
+        },
+        "message": "理论价格为 9.59803664 元/单位标的。\n参数来自本轮确认和已确认的上下文，数值由 Python Black–Scholes 计算。\n核查结果：输入合法性与模型范围 pass；无套利价格边界 pass；看涨看跌平价 pass；情景变化方向 pass；CRR 二叉树交叉验证 pass。\n模型给出的理论看涨期权价值为 9.5980366 元/单位标的，不含合约乘数、交易费用或买卖价差。\n股价下降通常降低看涨期权价值。\n提高波动率通常提高欧式期权价值；Greeks 是其他条件不变时的局部敏感性，不能代替大幅冲击的重新定价。\n假设股价服从几何布朗运动、利率和波动率恒定、无分红、可连续对冲且市场无摩擦。历史或主观波动率不是未来波动率的保证。\n完整参数、Greeks、情景与计算依据请查看下方分析和本次报告。情景为单因素独立比较，未指定的冲击采用界面教学设定。",
+        "report_url": "/report/ea92ca150bf8"
+      }
+    },
+    {
+      "input": "改为看跌，其他不变。",
+      "response": {
+        "request_id": "da4adad216c9",
+        "timestamp": "2026-12-17T16:58:44+08:00",
+        "status": "success",
+        "source": "local_python",
+        "raw_input": {
+          "spot": 100.0,
+          "strike": 105.0,
+          "rate": 2.0,
+          "rate_unit": "percent",
+          "volatility": 25.0,
+          "volatility_unit": "percent",
+          "dividend_yield": 0,
+          "dividend_unit": "percent",
+          "exercise_style": "european",
+          "option_type": "put",
+          "maturity": 0.5,
+          "maturity_unit": "years"
+        },
+        "result": {
+          "parameters": {
+            "spot": 100.0,
+            "strike": 105.0,
+            "maturity": 0.5,
+            "rate": 0.02,
+            "volatility": 0.25,
+            "dividend_yield": 0.0,
+            "option_type": "put",
+            "exercise_style": "european"
+          },
+          "valuation": {
+            "price": 9.331853129589092,
+            "call_price": 5.376620585926439,
+            "put_price": 9.331853129589092,
+            "d1": -0.1310419573720359,
+            "d2": -0.3078186526686728,
+            "greeks": {
+              "delta": -0.5521289418107357,
+              "gamma": 0.022374647590537058,
+              "vega_per_1pct": 0.2796830948817133,
+              "theta_per_day": -0.015619677878985144,
+              "rho_per_1pct": -0.3227237365533132
+            },
+            "greek_units": {
+              "delta": "元/股价增加1元",
+              "gamma": "Delta/股价增加1元",
+              "vega_per_1pct": "元/波动率增加1个百分点",
+              "theta_per_day": "元/日历时间经过1天（局部近似）",
+              "rho_per_1pct": "元/年化利率增加1个百分点"
+            },
+            "boundary_note": null
+          },
+          "scenarios": [
+            {
+              "title": "股价变动 -10%",
+              "changed_field": "spot",
+              "changed_value": 90.0,
+              "price": 15.950676831377038,
+              "price_change": 6.618823701787946,
+              "change_pct": 70.92721681185945,
+              "parameters": {
+                "spot": 90.0,
+                "strike": 105.0,
+                "maturity": 0.5,
+                "rate": 0.02,
+                "volatility": 0.25,
+                "dividend_yield": 0.0,
+                "option_type": "put",
+                "exercise_style": "european"
+              }
+            },
+            {
+              "title": "波动率设为 40%",
+              "changed_field": "volatility",
+              "changed_value": 0.4,
+              "price": 13.55326918051307,
+              "price_change": 4.2214160509239775,
+              "change_pct": 45.23663191332137,
+              "parameters": {
+                "spot": 100.0,
+                "strike": 105.0,
+                "maturity": 0.5,
+                "rate": 0.02,
+                "volatility": 0.4,
+                "dividend_yield": 0.0,
+                "option_type": "put",
+                "exercise_style": "european"
+              }
+            },
+            {
+              "title": "利率变动 +100 bp",
+              "changed_field": "rate",
+              "changed_value": 0.03,
+              "price": 9.012730302391873,
+              "price_change": -0.3191228271972193,
+              "change_pct": -3.4197154923640727,
+              "parameters": {
+                "spot": 100.0,
+                "strike": 105.0,
+                "maturity": 0.5,
+                "rate": 0.03,
+                "volatility": 0.25,
+                "dividend_yield": 0.0,
+                "option_type": "put",
+                "exercise_style": "european"
+              }
+            }
+          ],
+          "checks": [
+            {
+              "name": "输入合法性与模型范围",
+              "status": "pass",
+              "detail": "欧式、无分红；参数及单位已校验。"
+            },
+            {
+              "name": "无套利价格边界",
+              "status": "pass",
+              "detail": "3.9552325 ≤ 价格 ≤ 103.95523",
+              "lower": 3.955232543662646,
+              "upper": 103.95523254366265
+            },
+            {
+              "name": "看涨看跌平价",
+              "status": "pass",
+              "detail": "残差 -7.11e-15；双方价格由同一模型生成，属于内部一致性检查。",
+              "residual": -7.105427357601002e-15
+            },
+            {
+              "name": "情景变化方向",
+              "status": "pass",
+              "detail": "分别检查股价、波动率和利率的单因素敏感性方向；波动率使用目标水平，利率100 bp等于1个百分点。"
+            },
+            {
+              "name": "CRR 二叉树交叉验证",
+              "status": "pass",
+              "detail": "1000 步绝对误差 0.00141247 元，阈值 0.0466593 元。步数增加不保证误差单调下降。"
+            }
+          ],
+          "cross_validation": {
+            "rows": [
+              {
+                "steps": 200,
+                "price": 9.326000627921097,
+                "absolute_error": 0.005852501667995114
+              },
+              {
+                "steps": 500,
+                "price": 9.330392699266257,
+                "absolute_error": 0.001460430322834938
+              },
+              {
+                "steps": 1000,
+                "price": 9.333265599097748,
+                "absolute_error": 0.0014124695086561445
+              }
+            ],
+            "tolerance": 0.04665926564794546,
+            "status": "pass",
+            "detail": "1000 步绝对误差 0.00141247 元，阈值 0.0466593 元。步数增加不保证误差单调下降。"
+          },
+          "curve": [
+            {
+              "spot": 60.0,
+              "price": 43.95883038471227
+            },
+            {
+              "spot": 62.0,
+              "price": 41.96229404552004
+            },
+            {
+              "spot": 64.0,
+              "price": 39.968414239711905
+            },
+            {
+              "spot": 66.0,
+              "price": 37.97873451483285
+            },
+            {
+              "spot": 68.0,
+              "price": 35.995406840334525
+            },
+            {
+              "spot": 70.0,
+              "price": 34.02130066184549
+            },
+            {
+              "spot": 72.0,
+              "price": 32.06008549018128
+            },
+            {
+              "spot": 74.0,
+              "price": 30.11627254756263
+            },
+            {
+              "spot": 76.0,
+              "price": 28.195203950322224
+            },
+            {
+              "spot": 78.0,
+              "price": 26.302982791193983
+            },
+            {
+              "spot": 80.0,
+              "price": 24.446343558125534
+            },
+            {
+              "spot": 82.0,
+              "price": 22.632468657323642
+            },
+            {
+              "spot": 84.0,
+              "price": 20.868762462470045
+            },
+            {
+              "spot": 86.0,
+              "price": 19.162598528892104
+            },
+            {
+              "spot": 88.0,
+              "price": 17.52105791798661
+            },
+            {
+              "spot": 90.0,
+              "price": 15.950676831377038
+            },
+            {
+              "spot": 92.0,
+              "price": 14.45722012080958
+            },
+            {
+              "spot": 94.0,
+              "price": 13.045494116660223
+            },
+            {
+              "spot": 96.0,
+              "price": 11.719208138134988
+            },
+            {
+              "spot": 98.0,
+              "price": 10.480889579706798
+            },
+            {
+              "spot": 100.0,
+              "price": 9.331853129589092
+            },
+            {
+              "spot": 102.0,
+              "price": 8.272220877970227
+            },
+            {
+              "spot": 104.0,
+              "price": 7.300987088951331
+            },
+            {
+              "spot": 106.0,
+              "price": 6.4161193733712665
+            },
+            {
+              "spot": 108.0,
+              "price": 5.614686917735277
+            },
+            {
+              "spot": 110.0,
+              "price": 4.893006208081033
+            },
+            {
+              "spot": 112.0,
+              "price": 4.246795183464357
+            },
+            {
+              "spot": 114.0,
+              "price": 3.6713277762515375
+            },
+            {
+              "spot": 116.0,
+              "price": 3.161582154916971
+            },
+            {
+              "spot": 118.0,
+              "price": 2.7123775041804663
+            },
+            {
+              "spot": 120.0,
+              "price": 2.3184957100342807
+            },
+            {
+              "spot": 122.0,
+              "price": 1.9747857512013383
+            },
+            {
+              "spot": 124.0,
+              "price": 1.6762498573016238
+            },
+            {
+              "spot": 126.0,
+              "price": 1.4181115338709898
+            },
+            {
+              "spot": 128.0,
+              "price": 1.1958663594737473
+            },
+            {
+              "spot": 130.0,
+              "price": 1.0053170359773986
+            },
+            {
+              "spot": 132.0,
+              "price": 0.8425945401048001
+            },
+            {
+              "spot": 134.0,
+              "price": 0.7041674122834358
+            },
+            {
+              "spot": 136.0,
+              "price": 0.5868412614689484
+            },
+            {
+              "spot": 138.0,
+              "price": 0.4877504964064743
+            },
+            {
+              "spot": 140.0,
+              "price": 0.40434414689888687
+            }
+          ],
+          "interpretation": [
+            "模型给出的理论看跌期权价值为 9.3318531 元/单位标的，不含合约乘数、交易费用或买卖价差。",
+            "股价下降通常提高看跌期权价值。",
+            "提高波动率通常提高欧式期权价值；Greeks 是其他条件不变时的局部敏感性，不能代替大幅冲击的重新定价。",
+            "假设股价服从几何布朗运动、利率和波动率恒定、无分红、可连续对冲且市场无摩擦。历史或主观波动率不是未来波动率的保证。"
+          ],
+          "scenario_settings": {
+            "spot_change_pct": -10.0,
+            "volatility_target_pct": 40.0,
+            "rate_shift_bp": 100.0
+          },
+          "approximation_comparison": {
+            "rows": [
+              {
+                "scenario": "股价变动 -10%",
+                "method": "Delta 一阶近似",
+                "formula": "ΔV ≈ Delta × ΔS",
+                "estimated_change": 5.521289418107357,
+                "estimated_price": 14.85314254769645,
+                "actual_change": 6.618823701787946,
+                "absolute_error": 1.0975342836805888
+              },
+              {
+                "scenario": "股价变动 -10%",
+                "method": "Delta＋Gamma 二阶近似",
+                "formula": "ΔV ≈ Delta × ΔS + ½ × Gamma × (ΔS)²",
+                "estimated_change": 6.64002179763421,
+                "estimated_price": 15.971874927223302,
+                "actual_change": 6.618823701787946,
+                "absolute_error": 0.02119809584626431
+              },
+              {
+                "scenario": "股价变动 -10%",
+                "method": "完整重新定价",
+                "formula": "ΔV = V(情景参数) − V(基准参数)",
+                "estimated_change": 6.618823701787946,
+                "estimated_price": 15.950676831377038,
+                "actual_change": 6.618823701787946,
+                "absolute_error": 0.0
+              },
+              {
+                "scenario": "波动率设为 40%",
+                "method": "Vega 一阶近似",
+                "formula": "ΔV ≈ Vega(每百分点) × 波动率变化(百分点)",
+                "estimated_change": 4.1952464232257,
+                "estimated_price": 13.527099552814793,
+                "actual_change": 4.2214160509239775,
+                "absolute_error": 0.026169627698277687
+              },
+              {
+                "scenario": "利率变动 +100 bp",
+                "method": "Rho 一阶近似",
+                "formula": "ΔV ≈ Rho(每百分点) × 利率变化(百分点)",
+                "estimated_change": -0.32272373655331316,
+                "estimated_price": 9.00912939303578,
+                "actual_change": -0.3191228271972193,
+                "absolute_error": 0.003600909356093862
+              }
+            ],
+            "note": "本次股价冲击下，加入Gamma后的二阶近似更接近完整重新定价；该结论不保证对其他参数或冲击同样成立。",
+            "caveat": "各情景只改变一个因素。近似价格可能为负或越过无套利边界，保留原始近似值以展示误差，不截断为合法模型价格。"
+          },
+          "formulas": {
+            "d1": "[ln(S/K) + (r + σ²/2)T] / (σ√T)",
+            "d2": "d1 − σ√T",
+            "call": "C = S·Φ(d1) − K·exp(−rT)·Φ(d2)",
+            "put": "P = K·exp(−rT)·Φ(−d2) − S·Φ(−d1)",
+            "parity": "C − P = S − K·exp(−rT)"
+          },
+          "data_source": "用户手工输入的教学参数；未获取实时行情。",
+          "model": "Black–Scholes（欧式、无分红）",
+          "ai_enabled": false,
+          "engine_version": "ea0a6b36c32f",
+          "overall_status": "pass"
+        },
+        "state": {
+          "spot": 100.0,
+          "strike": 105.0,
+          "rate": 2.0,
+          "rate_unit": "percent",
+          "volatility": 25.0,
+          "volatility_unit": "percent",
+          "rate_convention": "continuous",
+          "dividend_yield": 0,
+          "dividend_unit": "percent",
+          "exercise_style": "european",
+          "option_type": "put",
+          "maturity": 0.5,
+          "maturity_unit": "years"
+        },
+        "message": "理论价格为 9.33185313 元/单位标的。\n参数来自本轮确认和已确认的上下文，数值由 Python Black–Scholes 计算。\n核查结果：输入合法性与模型范围 pass；无套利价格边界 pass；看涨看跌平价 pass；情景变化方向 pass；CRR 二叉树交叉验证 pass。\n模型给出的理论看跌期权价值为 9.3318531 元/单位标的，不含合约乘数、交易费用或买卖价差。\n股价下降通常提高看跌期权价值。\n提高波动率通常提高欧式期权价值；Greeks 是其他条件不变时的局部敏感性，不能代替大幅冲击的重新定价。\n假设股价服从几何布朗运动、利率和波动率恒定、无分红、可连续对冲且市场无摩擦。历史或主观波动率不是未来波动率的保证。\n完整参数、Greeks、情景与计算依据请查看下方分析和本次报告。情景为单因素独立比较，未指定的冲击采用界面教学设定。",
+        "report_url": "/report/da4adad216c9"
+      }
+    },
+    {
+      "input": "波动率改为-25%",
+      "response": {
+        "request_id": "315ee1dbfad6",
+        "timestamp": "2026-12-17T16:58:44+08:00",
+        "status": "rejected",
+        "kind": "invalid_input",
+        "message": "波动率不能为负数。",
+        "fields": [
+          "volatility"
+        ],
+        "raw_input": {
+          "spot": 100.0,
+          "strike": 105.0,
+          "rate": 2.0,
+          "rate_unit": "percent",
+          "volatility": -25.0,
+          "dividend_yield": 0,
+          "dividend_unit": "percent",
+          "exercise_style": "european",
+          "option_type": "call",
+          "maturity": 0.5,
+          "maturity_unit": "years",
+          "volatility_unit": "percent"
+        },
+        "ai_enabled": false
+      }
+    },
+    {
+      "input": "改成美式",
+      "response": {
+        "status": "unsupported",
+        "state": {
+          "spot": 100.0,
+          "strike": 105.0,
+          "rate": 2.0,
+          "rate_unit": "percent",
+          "volatility": 25.0,
+          "volatility_unit": "percent",
+          "rate_convention": "continuous",
+          "dividend_yield": 0,
+          "dividend_unit": "percent",
+          "exercise_style": "european",
+          "option_type": "call",
+          "maturity": 0.5,
+          "maturity_unit": "years"
+        },
+        "message": "本助手只支持无分红股票的欧式看涨和看跌期权。该产品超出计算范围，不能直接使用本工具。"
+      }
+    },
+    {
+      "input": "波动率改为25",
+      "response": {
+        "status": "need_input",
+        "state": {
+          "spot": 100.0,
+          "strike": 105.0,
+          "rate": 2.0,
+          "rate_unit": "percent",
+          "volatility": 25.0,
+          "rate_convention": "continuous",
+          "dividend_yield": 0,
+          "dividend_unit": "percent",
+          "exercise_style": "european",
+          "option_type": "call",
+          "maturity": 0.5,
+          "maturity_unit": "years"
+        },
+        "missing": [
+          "volatility_unit"
+        ],
+        "message": "请补充或确认波动率单位。百分数请带%，例如25%。"
+      }
+    },
+    {
+      "input": "已经到期，其他不变",
+      "response": {
+        "request_id": "e39e14546abd",
+        "timestamp": "2026-12-17T16:58:44+08:00",
+        "status": "success",
+        "source": "local_python",
+        "raw_input": {
+          "spot": 100.0,
+          "strike": 105.0,
+          "rate": 2.0,
+          "rate_unit": "percent",
+          "volatility": 25.0,
+          "volatility_unit": "percent",
+          "dividend_yield": 0,
+          "dividend_unit": "percent",
+          "exercise_style": "european",
+          "option_type": "call",
+          "maturity": 0,
+          "maturity_unit": "years"
+        },
+        "result": {
+          "parameters": {
+            "spot": 100.0,
+            "strike": 105.0,
+            "maturity": 0.0,
+            "rate": 0.02,
+            "volatility": 0.25,
+            "dividend_yield": 0.0,
+            "option_type": "call",
+            "exercise_style": "european"
+          },
+          "valuation": {
+            "price": 0.0,
+            "call_price": 0.0,
+            "put_price": 5.0,
+            "d1": null,
+            "d2": null,
+            "greeks": {
+              "delta": null,
+              "gamma": null,
+              "vega_per_1pct": null,
+              "theta_per_day": null,
+              "rho_per_1pct": null
+            },
+            "greek_units": {
+              "delta": "元/股价增加1元",
+              "gamma": "Delta/股价增加1元",
+              "vega_per_1pct": "元/波动率增加1个百分点",
+              "theta_per_day": "元/日历时间经过1天（局部近似）",
+              "rho_per_1pct": "元/年化利率增加1个百分点"
+            },
+            "boundary_note": "已到期：按到期收益计算。本版不报告到期时的 Greeks。"
+          },
+          "scenarios": [
+            {
+              "title": "股价变动 -10%",
+              "changed_field": "spot",
+              "changed_value": 90.0,
+              "price": 0.0,
+              "price_change": 0.0,
+              "change_pct": null,
+              "parameters": {
+                "spot": 90.0,
+                "strike": 105.0,
+                "maturity": 0.0,
+                "rate": 0.02,
+                "volatility": 0.25,
+                "dividend_yield": 0.0,
+                "option_type": "call",
+                "exercise_style": "european"
+              }
+            },
+            {
+              "title": "波动率设为 40%",
+              "changed_field": "volatility",
+              "changed_value": 0.4,
+              "price": 0.0,
+              "price_change": 0.0,
+              "change_pct": null,
+              "parameters": {
+                "spot": 100.0,
+                "strike": 105.0,
+                "maturity": 0.0,
+                "rate": 0.02,
+                "volatility": 0.4,
+                "dividend_yield": 0.0,
+                "option_type": "call",
+                "exercise_style": "european"
+              }
+            },
+            {
+              "title": "利率变动 +100 bp",
+              "changed_field": "rate",
+              "changed_value": 0.03,
+              "price": 0.0,
+              "price_change": 0.0,
+              "change_pct": null,
+              "parameters": {
+                "spot": 100.0,
+                "strike": 105.0,
+                "maturity": 0.0,
+                "rate": 0.03,
+                "volatility": 0.25,
+                "dividend_yield": 0.0,
+                "option_type": "call",
+                "exercise_style": "european"
+              }
+            }
+          ],
+          "checks": [
+            {
+              "name": "输入合法性与模型范围",
+              "status": "pass",
+              "detail": "欧式、无分红；参数及单位已校验。"
+            },
+            {
+              "name": "无套利价格边界",
+              "status": "pass",
+              "detail": "0 ≤ 价格 ≤ 100",
+              "lower": 0.0,
+              "upper": 100.0
+            },
+            {
+              "name": "看涨看跌平价",
+              "status": "pass",
+              "detail": "残差 0；双方价格由同一模型生成，属于内部一致性检查。",
+              "residual": 0.0
+            },
+            {
+              "name": "情景变化方向",
+              "status": "pass",
+              "detail": "分别检查股价、波动率和利率的单因素敏感性方向；波动率使用目标水平，利率100 bp等于1个百分点。"
+            },
+            {
+              "name": "CRR 二叉树交叉验证",
+              "status": "skipped",
+              "detail": "到期或零波动率退化情形，采用解析极限；跳过普通 CRR 网格验证。"
+            }
+          ],
+          "cross_validation": {
+            "rows": [],
+            "tolerance": 0.01,
+            "status": "skipped",
+            "detail": "到期或零波动率退化情形，采用解析极限；跳过普通 CRR 网格验证。"
+          },
+          "curve": [
+            {
+              "spot": 60.0,
+              "price": 0.0
+            },
+            {
+              "spot": 62.0,
+              "price": 0.0
+            },
+            {
+              "spot": 64.0,
+              "price": 0.0
+            },
+            {
+              "spot": 66.0,
+              "price": 0.0
+            },
+            {
+              "spot": 68.0,
+              "price": 0.0
+            },
+            {
+              "spot": 70.0,
+              "price": 0.0
+            },
+            {
+              "spot": 72.0,
+              "price": 0.0
+            },
+            {
+              "spot": 74.0,
+              "price": 0.0
+            },
+            {
+              "spot": 76.0,
+              "price": 0.0
+            },
+            {
+              "spot": 78.0,
+              "price": 0.0
+            },
+            {
+              "spot": 80.0,
+              "price": 0.0
+            },
+            {
+              "spot": 82.0,
+              "price": 0.0
+            },
+            {
+              "spot": 84.0,
+              "price": 0.0
+            },
+            {
+              "spot": 86.0,
+              "price": 0.0
+            },
+            {
+              "spot": 88.0,
+              "price": 0.0
+            },
+            {
+              "spot": 90.0,
+              "price": 0.0
+            },
+            {
+              "spot": 92.0,
+              "price": 0.0
+            },
+            {
+              "spot": 94.0,
+              "price": 0.0
+            },
+            {
+              "spot": 96.0,
+              "price": 0.0
+            },
+            {
+              "spot": 98.0,
+              "price": 0.0
+            },
+            {
+              "spot": 100.0,
+              "price": 0.0
+            },
+            {
+              "spot": 102.0,
+              "price": 0.0
+            },
+            {
+              "spot": 104.0,
+              "price": 0.0
+            },
+            {
+              "spot": 106.0,
+              "price": 1.0
+            },
+            {
+              "spot": 108.0,
+              "price": 3.0
+            },
+            {
+              "spot": 110.0,
+              "price": 5.0
+            },
+            {
+              "spot": 112.0,
+              "price": 7.0
+            },
+            {
+              "spot": 114.0,
+              "price": 9.0
+            },
+            {
+              "spot": 116.0,
+              "price": 11.0
+            },
+            {
+              "spot": 118.0,
+              "price": 13.0
+            },
+            {
+              "spot": 120.0,
+              "price": 15.0
+            },
+            {
+              "spot": 122.0,
+              "price": 17.0
+            },
+            {
+              "spot": 124.0,
+              "price": 19.0
+            },
+            {
+              "spot": 126.0,
+              "price": 21.0
+            },
+            {
+              "spot": 128.0,
+              "price": 23.0
+            },
+            {
+              "spot": 130.0,
+              "price": 25.0
+            },
+            {
+              "spot": 132.0,
+              "price": 27.0
+            },
+            {
+              "spot": 134.0,
+              "price": 29.0
+            },
+            {
+              "spot": 136.0,
+              "price": 31.0
+            },
+            {
+              "spot": 138.0,
+              "price": 33.0
+            },
+            {
+              "spot": 140.0,
+              "price": 35.0
+            }
+          ],
+          "interpretation": [
+            "模型给出的理论看涨期权价值为 0 元/单位标的，不含合约乘数、交易费用或买卖价差。",
+            "已到期：按到期收益计算。本版不报告到期时的 Greeks。",
+            "股价下降通常降低看涨期权价值。",
+            "提高波动率通常提高欧式期权价值；Greeks 是其他条件不变时的局部敏感性，不能代替大幅冲击的重新定价。",
+            "假设股价服从几何布朗运动、利率和波动率恒定、无分红、可连续对冲且市场无摩擦。历史或主观波动率不是未来波动率的保证。"
+          ],
+          "scenario_settings": {
+            "spot_change_pct": -10.0,
+            "volatility_target_pct": 40.0,
+            "rate_shift_bp": 100.0
+          },
+          "approximation_comparison": {
+            "rows": [
+              {
+                "scenario": "股价变动 -10%",
+                "method": "Delta 一阶近似",
+                "formula": "ΔV ≈ Delta × ΔS",
+                "estimated_change": null,
+                "estimated_price": null,
+                "actual_change": 0.0,
+                "absolute_error": null
+              },
+              {
+                "scenario": "股价变动 -10%",
+                "method": "Delta＋Gamma 二阶近似",
+                "formula": "ΔV ≈ Delta × ΔS + ½ × Gamma × (ΔS)²",
+                "estimated_change": null,
+                "estimated_price": null,
+                "actual_change": 0.0,
+                "absolute_error": null
+              },
+              {
+                "scenario": "股价变动 -10%",
+                "method": "完整重新定价",
+                "formula": "ΔV = V(情景参数) − V(基准参数)",
+                "estimated_change": 0.0,
+                "estimated_price": 0.0,
+                "actual_change": 0.0,
+                "absolute_error": 0.0
+              },
+              {
+                "scenario": "波动率设为 40%",
+                "method": "Vega 一阶近似",
+                "formula": "ΔV ≈ Vega(每百分点) × 波动率变化(百分点)",
+                "estimated_change": null,
+                "estimated_price": null,
+                "actual_change": 0.0,
+                "absolute_error": null
+              },
+              {
+                "scenario": "利率变动 +100 bp",
+                "method": "Rho 一阶近似",
+                "formula": "ΔV ≈ Rho(每百分点) × 利率变化(百分点)",
+                "estimated_change": null,
+                "estimated_price": null,
+                "actual_change": 0.0,
+                "absolute_error": null
+              }
+            ],
+            "note": "到期或零波动率时，本版不报告Greeks近似；完整重新定价仍有效。",
+            "caveat": "各情景只改变一个因素。近似价格可能为负或越过无套利边界，保留原始近似值以展示误差，不截断为合法模型价格。"
+          },
+          "formulas": {
+            "d1": "[ln(S/K) + (r + σ²/2)T] / (σ√T)",
+            "d2": "d1 − σ√T",
+            "call": "C = S·Φ(d1) − K·exp(−rT)·Φ(d2)",
+            "put": "P = K·exp(−rT)·Φ(−d2) − S·Φ(−d1)",
+            "parity": "C − P = S − K·exp(−rT)"
+          },
+          "data_source": "用户手工输入的教学参数；未获取实时行情。",
+          "model": "Black–Scholes（欧式、无分红）",
+          "ai_enabled": false,
+          "engine_version": "ea0a6b36c32f",
+          "overall_status": "partial"
+        },
+        "state": {
+          "spot": 100.0,
+          "strike": 105.0,
+          "rate": 2.0,
+          "rate_unit": "percent",
+          "volatility": 25.0,
+          "volatility_unit": "percent",
+          "rate_convention": "continuous",
+          "dividend_yield": 0,
+          "dividend_unit": "percent",
+          "exercise_style": "european",
+          "option_type": "call",
+          "maturity": 0,
+          "maturity_unit": "years"
+        },
+        "message": "理论价格为 0.00000000 元/单位标的。\n参数来自本轮确认和已确认的上下文，数值由 Python Black–Scholes 计算。\n核查结果：输入合法性与模型范围 pass；无套利价格边界 pass；看涨看跌平价 pass；情景变化方向 pass；CRR 二叉树交叉验证 skipped。\n模型给出的理论看涨期权价值为 0 元/单位标的，不含合约乘数、交易费用或买卖价差。\n已到期：按到期收益计算。本版不报告到期时的 Greeks。\n股价下降通常降低看涨期权价值。\n提高波动率通常提高欧式期权价值；Greeks 是其他条件不变时的局部敏感性，不能代替大幅冲击的重新定价。\n假设股价服从几何布朗运动、利率和波动率恒定、无分红、可连续对冲且市场无摩擦。历史或主观波动率不是未来波动率的保证。\n完整参数、Greeks、情景与计算依据请查看下方分析和本次报告。情景为单因素独立比较，未指定的冲击采用界面教学设定。",
+        "report_url": "/report/e39e14546abd"
+      }
+    },
+    {
+      "input": "剩余期限1天，其他不变",
+      "response": {
+        "request_id": "ceb50763b9c3",
+        "timestamp": "2026-12-17T16:58:44+08:00",
+        "status": "success",
+        "source": "local_python",
+        "raw_input": {
+          "spot": 100.0,
+          "strike": 105.0,
+          "rate": 2.0,
+          "rate_unit": "percent",
+          "volatility": 25.0,
+          "volatility_unit": "percent",
+          "dividend_yield": 0,
+          "dividend_unit": "percent",
+          "exercise_style": "european",
+          "option_type": "call",
+          "maturity": 1.0,
+          "maturity_unit": "days"
+        },
+        "result": {
+          "parameters": {
+            "spot": 100.0,
+            "strike": 105.0,
+            "maturity": 0.0027397260273972603,
+            "rate": 0.02,
+            "volatility": 0.25,
+            "dividend_yield": 0.0,
+            "option_type": "call",
+            "exercise_style": "european"
+          },
+          "valuation": {
+            "price": 3.139966573586714e-05,
+            "call_price": 3.139966573586714e-05,
+            "put_price": 4.994278132633383,
+            "d1": -3.717808920140996,
+            "d2": -3.7308945182057514,
+            "greeks": {
+              "delta": 0.0001004790871324822,
+              "gamma": 0.00030386796862850193,
+              "vega_per_1pct": 2.081287456359602e-05,
+              "theta_per_day": -0.00026070978185577286,
+              "rho_per_1pct": 2.7442490541129733e-07
+            },
+            "greek_units": {
+              "delta": "元/股价增加1元",
+              "gamma": "Delta/股价增加1元",
+              "vega_per_1pct": "元/波动率增加1个百分点",
+              "theta_per_day": "元/日历时间经过1天（局部近似）",
+              "rho_per_1pct": "元/年化利率增加1个百分点"
+            },
+            "boundary_note": null
+          },
+          "scenarios": [
+            {
+              "title": "股价变动 -10%",
+              "changed_field": "spot",
+              "changed_value": 90.0,
+              "price": 2.7641782241520003e-33,
+              "price_change": -3.139966573586714e-05,
+              "change_pct": -100.0,
+              "parameters": {
+                "spot": 90.0,
+                "strike": 105.0,
+                "maturity": 0.0027397260273972603,
+                "rate": 0.02,
+                "volatility": 0.25,
+                "dividend_yield": 0.0,
+                "option_type": "call",
+                "exercise_style": "european"
+              }
+            },
+            {
+              "title": "波动率设为 40%",
+              "changed_field": "volatility",
+              "changed_value": 0.4,
+              "price": 0.007240134560679845,
+              "price_change": 0.007208734894943978,
+              "change_pct": 22957.99883853413,
+              "parameters": {
+                "spot": 100.0,
+                "strike": 105.0,
+                "maturity": 0.0027397260273972603,
+                "rate": 0.02,
+                "volatility": 0.4,
+                "dividend_yield": 0.0,
+                "option_type": "call",
+                "exercise_style": "european"
+              }
+            },
+            {
+              "title": "利率变动 +100 bp",
+              "changed_field": "rate",
+              "changed_value": 0.03,
+              "price": 3.1675230267461454e-05,
+              "price_change": 2.7556453159431615e-07,
+              "change_pct": 0.8776033920626869,
+              "parameters": {
+                "spot": 100.0,
+                "strike": 105.0,
+                "maturity": 0.0027397260273972603,
+                "rate": 0.03,
+                "volatility": 0.25,
+                "dividend_yield": 0.0,
+                "option_type": "call",
+                "exercise_style": "european"
+              }
+            }
+          ],
+          "checks": [
+            {
+              "name": "输入合法性与模型范围",
+              "status": "pass",
+              "detail": "欧式、无分红；参数及单位已校验。"
+            },
+            {
+              "name": "无套利价格边界",
+              "status": "pass",
+              "detail": "0 ≤ 价格 ≤ 100",
+              "lower": 0.0,
+              "upper": 100.0
+            },
+            {
+              "name": "看涨看跌平价",
+              "status": "pass",
+              "detail": "残差 6.22e-15；双方价格由同一模型生成，属于内部一致性检查。",
+              "residual": 6.217248937900877e-15
+            },
+            {
+              "name": "情景变化方向",
+              "status": "pass",
+              "detail": "分别检查股价、波动率和利率的单因素敏感性方向；波动率使用目标水平，利率100 bp等于1个百分点。"
+            },
+            {
+              "name": "CRR 二叉树交叉验证",
+              "status": "pass",
+              "detail": "1000 步绝对误差 6.8106e-07 元，阈值 0.01 元。步数增加不保证误差单调下降。"
+            }
+          ],
+          "cross_validation": {
+            "rows": [
+              {
+                "steps": 200,
+                "price": 2.8907729221440796e-05,
+                "absolute_error": 2.491936514426342e-06
+              },
+              {
+                "steps": 500,
+                "price": 3.0403051158907883e-05,
+                "absolute_error": 9.96614576959255e-07
+              },
+              {
+                "steps": 1000,
+                "price": 3.071860544749687e-05,
+                "absolute_error": 6.810602883702661e-07
+              }
+            ],
+            "tolerance": 0.01,
+            "status": "pass",
+            "detail": "1000 步绝对误差 6.8106e-07 元，阈值 0.01 元。步数增加不保证误差单调下降。"
+          },
+          "curve": [
+            {
+              "spot": 60.0,
+              "price": 0.0
+            },
+            {
+              "spot": 62.0,
+              "price": 0.0
+            },
+            {
+              "spot": 64.0,
+              "price": 5.25541119e-315
+            },
+            {
+              "spot": 66.0,
+              "price": 1.6459164206301156e-277
+            },
+            {
+              "spot": 68.0,
+              "price": 2.001130737435583e-243
+            },
+            {
+              "spot": 70.0,
+              "price": 1.733569955009064e-212
+            },
+            {
+              "spot": 72.0,
+              "price": 1.8503955882911537e-184
+            },
+            {
+              "spot": 74.0,
+              "price": 3.9937305493884513e-159
+            },
+            {
+              "spot": 76.0,
+              "price": 2.7314495418492883e-136
+            },
+            {
+              "spot": 78.0,
+              "price": 8.906831278248293e-116
+            },
+            {
+              "spot": 80.0,
+              "price": 2.009614352301062e-97
+            },
+            {
+              "spot": 82.0,
+              "price": 4.409617943699057e-81
+            },
+            {
+              "spot": 84.0,
+              "price": 1.285524276181493e-66
+            },
+            {
+              "spot": 86.0,
+              "price": 6.632643224823812e-54
+            },
+            {
+              "spot": 88.0,
+              "price": 7.889799309729678e-43
+            },
+            {
+              "spot": 90.0,
+              "price": 2.7641782241520003e-33
+            },
+            {
+              "spot": 92.0,
+              "price": 3.582801272182939e-25
+            },
+            {
+              "spot": 94.0,
+              "price": 2.1283998824567563e-18
+            },
+            {
+              "spot": 96.0,
+              "price": 7.106760985440354e-13
+            },
+            {
+              "spot": 98.0,
+              "price": 1.628113407062023e-08
+            },
+            {
+              "spot": 100.0,
+              "price": 3.139966573586714e-05
+            },
+            {
+              "spot": 102.0,
+              "price": 0.006412877430530095
+            },
+            {
+              "spot": 104.0,
+              "price": 0.18655644007460737
+            },
+            {
+              "spot": 106.0,
+              "price": 1.1936301371482614
+            },
+            {
+              "spot": 108.0,
+              "price": 3.01344306008653
+            },
+            {
+              "spot": 110.0,
+              "price": 5.00581813751333
+            },
+            {
+              "spot": 112.0,
+              "price": 7.005753373623435
+            },
+            {
+              "spot": 114.0,
+              "price": 9.00575326706712
+            },
+            {
+              "spot": 116.0,
+              "price": 11.005753267032347
+            },
+            {
+              "spot": 118.0,
+              "price": 13.005753267032347
+            },
+            {
+              "spot": 120.0,
+              "price": 15.005753267032347
+            },
+            {
+              "spot": 122.0,
+              "price": 17.005753267032347
+            },
+            {
+              "spot": 124.0,
+              "price": 19.005753267032347
+            },
+            {
+              "spot": 126.0,
+              "price": 21.005753267032347
+            },
+            {
+              "spot": 128.0,
+              "price": 23.005753267032347
+            },
+            {
+              "spot": 130.0,
+              "price": 25.005753267032347
+            },
+            {
+              "spot": 132.0,
+              "price": 27.005753267032347
+            },
+            {
+              "spot": 134.0,
+              "price": 29.005753267032347
+            },
+            {
+              "spot": 136.0,
+              "price": 31.005753267032347
+            },
+            {
+              "spot": 138.0,
+              "price": 33.00575326703235
+            },
+            {
+              "spot": 140.0,
+              "price": 35.00575326703235
+            }
+          ],
+          "interpretation": [
+            "模型给出的理论看涨期权价值为 3.1399666e-05 元/单位标的，不含合约乘数、交易费用或买卖价差。",
+            "股价下降通常降低看涨期权价值。",
+            "提高波动率通常提高欧式期权价值；Greeks 是其他条件不变时的局部敏感性，不能代替大幅冲击的重新定价。",
+            "假设股价服从几何布朗运动、利率和波动率恒定、无分红、可连续对冲且市场无摩擦。历史或主观波动率不是未来波动率的保证。"
+          ],
+          "scenario_settings": {
+            "spot_change_pct": -10.0,
+            "volatility_target_pct": 40.0,
+            "rate_shift_bp": 100.0
+          },
+          "approximation_comparison": {
+            "rows": [
+              {
+                "scenario": "股价变动 -10%",
+                "method": "Delta 一阶近似",
+                "formula": "ΔV ≈ Delta × ΔS",
+                "estimated_change": -0.001004790871324822,
+                "estimated_price": -0.0009733912055889548,
+                "actual_change": -3.139966573586714e-05,
+                "absolute_error": 0.0009733912055889548
+              },
+              {
+                "scenario": "股价变动 -10%",
+                "method": "Delta＋Gamma 二阶近似",
+                "formula": "ΔV ≈ Delta × ΔS + ½ × Gamma × (ΔS)²",
+                "estimated_change": 0.014188607560100276,
+                "estimated_price": 0.014220007225836143,
+                "actual_change": -3.139966573586714e-05,
+                "absolute_error": 0.014220007225836143
+              },
+              {
+                "scenario": "股价变动 -10%",
+                "method": "完整重新定价",
+                "formula": "ΔV = V(情景参数) − V(基准参数)",
+                "estimated_change": -3.139966573586714e-05,
+                "estimated_price": 0.0,
+                "actual_change": -3.139966573586714e-05,
+                "absolute_error": 0.0
+              },
+              {
+                "scenario": "波动率设为 40%",
+                "method": "Vega 一阶近似",
+                "formula": "ΔV ≈ Vega(每百分点) × 波动率变化(百分点)",
+                "estimated_change": 0.00031219311845394034,
+                "estimated_price": 0.0003435927841898075,
+                "actual_change": 0.007208734894943978,
+                "absolute_error": 0.006896541776490038
+              },
+              {
+                "scenario": "利率变动 +100 bp",
+                "method": "Rho 一阶近似",
+                "formula": "ΔV ≈ Rho(每百分点) × 利率变化(百分点)",
+                "estimated_change": 2.744249054112973e-07,
+                "estimated_price": 3.1674090641278434e-05,
+                "actual_change": 2.7556453159431615e-07,
+                "absolute_error": 1.1396261830188743e-09
+              }
+            ],
+            "note": "本次加入Gamma并未缩小误差。局部展开不保证在较大冲击下更准确，应以完整重新定价为准。",
+            "caveat": "各情景只改变一个因素。近似价格可能为负或越过无套利边界，保留原始近似值以展示误差，不截断为合法模型价格。"
+          },
+          "formulas": {
+            "d1": "[ln(S/K) + (r + σ²/2)T] / (σ√T)",
+            "d2": "d1 − σ√T",
+            "call": "C = S·Φ(d1) − K·exp(−rT)·Φ(d2)",
+            "put": "P = K·exp(−rT)·Φ(−d2) − S·Φ(−d1)",
+            "parity": "C − P = S − K·exp(−rT)"
+          },
+          "data_source": "用户手工输入的教学参数；未获取实时行情。",
+          "model": "Black–Scholes（欧式、无分红）",
+          "ai_enabled": false,
+          "engine_version": "ea0a6b36c32f",
+          "overall_status": "pass"
+        },
+        "state": {
+          "spot": 100.0,
+          "strike": 105.0,
+          "rate": 2.0,
+          "rate_unit": "percent",
+          "volatility": 25.0,
+          "volatility_unit": "percent",
+          "rate_convention": "continuous",
+          "dividend_yield": 0,
+          "dividend_unit": "percent",
+          "exercise_style": "european",
+          "option_type": "call",
+          "maturity": 1.0,
+          "maturity_unit": "days"
+        },
+        "message": "理论价格为 0.00003140 元/单位标的。\n参数来自本轮确认和已确认的上下文，数值由 Python Black–Scholes 计算。\n核查结果：输入合法性与模型范围 pass；无套利价格边界 pass；看涨看跌平价 pass；情景变化方向 pass；CRR 二叉树交叉验证 pass。\n模型给出的理论看涨期权价值为 3.1399666e-05 元/单位标的，不含合约乘数、交易费用或买卖价差。\n股价下降通常降低看涨期权价值。\n提高波动率通常提高欧式期权价值；Greeks 是其他条件不变时的局部敏感性，不能代替大幅冲击的重新定价。\n假设股价服从几何布朗运动、利率和波动率恒定、无分红、可连续对冲且市场无摩擦。历史或主观波动率不是未来波动率的保证。\n完整参数、Greeks、情景与计算依据请查看下方分析和本次报告。情景为单因素独立比较，未指定的冲击采用界面教学设定。",
+        "report_url": "/report/ceb50763b9c3"
+      }
+    },
+    {
+      "input": "买入股票好不好",
+      "response": {
+        "status": "need_input",
+        "state": {
+          "spot": 100.0,
+          "strike": 105.0,
+          "rate": 2.0,
+          "rate_unit": "percent",
+          "volatility": 25.0,
+          "volatility_unit": "percent",
+          "rate_convention": "continuous",
+          "dividend_yield": 0,
+          "dividend_unit": "percent",
+          "exercise_style": "european",
+          "option_type": "call",
+          "maturity": 0.5,
+          "maturity_unit": "years"
+        },
+        "message": "请明确要修改的期权参数或输入“计算”。当前规则未识别这条请求，尚未重新定价。"
+      }
+    },
+    {
+      "input": "清空参数",
+      "response": {
+        "status": "need_input",
+        "state": {},
+        "missing": [
+          "spot",
+          "strike",
+          "maturity",
+          "rate",
+          "volatility",
+          "option_type",
+          "exercise_style",
+          "dividend_yield",
+          "maturity_unit",
+          "rate_unit",
+          "volatility_unit",
+          "dividend_unit",
+          "rate_convention"
+        ],
+        "message": "请补充或确认股票现价、执行价、剩余期限、无风险利率、波动率、看涨或看跌、行权方式、股息率、期限单位、利率单位、波动率单位、股息率单位、利率口径（请确认年化连续复利）。百分数请带%，例如25%。"
+      }
+    },
+    {
+      "input": "股价下跌10%之后分析一下",
+      "response": {
+        "request_id": "671f0c499924",
+        "timestamp": "2026-12-17T16:58:45+08:00",
+        "status": "success",
+        "source": "local_python",
+        "raw_input": {
+          "spot": 100.0,
+          "strike": 105.0,
+          "rate": 2.0,
+          "rate_unit": "percent",
+          "volatility": 25.0,
+          "volatility_unit": "percent",
+          "dividend_yield": 0,
+          "dividend_unit": "percent",
+          "exercise_style": "european",
+          "option_type": "call",
+          "maturity": 0.5,
+          "maturity_unit": "years",
+          "scenario": {
+            "spot_change_pct": -10.0
+          }
+        },
+        "result": {
+          "parameters": {
+            "spot": 100.0,
+            "strike": 105.0,
+            "maturity": 0.5,
+            "rate": 0.02,
+            "volatility": 0.25,
+            "dividend_yield": 0.0,
+            "option_type": "call",
+            "exercise_style": "european"
+          },
+          "valuation": {
+            "price": 5.376620585926439,
+            "call_price": 5.376620585926439,
+            "put_price": 9.331853129589092,
+            "d1": -0.1310419573720359,
+            "d2": -0.3078186526686728,
+            "greeks": {
+              "delta": 0.4478710581892643,
+              "gamma": 0.022374647590537058,
+              "vega_per_1pct": 0.2796830948817133,
+              "theta_per_day": -0.021315855004665287,
+              "rho_per_1pct": 0.197052426165
+            },
+            "greek_units": {
+              "delta": "元/股价增加1元",
+              "gamma": "Delta/股价增加1元",
+              "vega_per_1pct": "元/波动率增加1个百分点",
+              "theta_per_day": "元/日历时间经过1天（局部近似）",
+              "rho_per_1pct": "元/年化利率增加1个百分点"
+            },
+            "boundary_note": null
+          },
+          "scenarios": [
+            {
+              "title": "股价变动 -10%",
+              "changed_field": "spot",
+              "changed_value": 90.0,
+              "price": 1.9954442877143883,
+              "price_change": -3.3811762982120506,
+              "change_pct": -62.88664495059296,
+              "parameters": {
+                "spot": 90.0,
+                "strike": 105.0,
+                "maturity": 0.5,
+                "rate": 0.02,
+                "volatility": 0.25,
+                "dividend_yield": 0.0,
+                "option_type": "call",
+                "exercise_style": "european"
+              }
+            },
+            {
+              "title": "波动率设为 40%",
+              "changed_field": "volatility",
+              "changed_value": 0.4,
+              "price": 9.598036636850416,
+              "price_change": 4.2214160509239775,
+              "change_pct": 78.51430063660688,
+              "parameters": {
+                "spot": 100.0,
+                "strike": 105.0,
+                "maturity": 0.5,
+                "rate": 0.02,
+                "volatility": 0.4,
+                "dividend_yield": 0.0,
+                "option_type": "call",
+                "exercise_style": "european"
+              }
+            },
+            {
+              "title": "利率变动 +100 bp",
+              "changed_field": "rate",
+              "changed_value": 0.03,
+              "price": 5.575976644070288,
+              "price_change": 0.1993560581438487,
+              "change_pct": 3.7078319914496616,
+              "parameters": {
+                "spot": 100.0,
+                "strike": 105.0,
+                "maturity": 0.5,
+                "rate": 0.03,
+                "volatility": 0.25,
+                "dividend_yield": 0.0,
+                "option_type": "call",
+                "exercise_style": "european"
+              }
+            }
+          ],
+          "checks": [
+            {
+              "name": "输入合法性与模型范围",
+              "status": "pass",
+              "detail": "欧式、无分红；参数及单位已校验。"
+            },
+            {
+              "name": "无套利价格边界",
+              "status": "pass",
+              "detail": "0 ≤ 价格 ≤ 100",
+              "lower": 0.0,
+              "upper": 100.0
+            },
+            {
+              "name": "看涨看跌平价",
+              "status": "pass",
+              "detail": "残差 -7.11e-15；双方价格由同一模型生成，属于内部一致性检查。",
+              "residual": -7.105427357601002e-15
+            },
+            {
+              "name": "情景变化方向",
+              "status": "pass",
+              "detail": "分别检查股价、波动率和利率的单因素敏感性方向；波动率使用目标水平，利率100 bp等于1个百分点。"
+            },
+            {
+              "name": "CRR 二叉树交叉验证",
+              "status": "pass",
+              "detail": "1000 步绝对误差 0.00141247 元，阈值 0.0268831 元。步数增加不保证误差单调下降。"
+            }
+          ],
+          "cross_validation": {
+            "rows": [
+              {
+                "steps": 200,
+                "price": 5.370768084258478,
+                "absolute_error": 0.005852501667960475
+              },
+              {
+                "steps": 500,
+                "price": 5.375160155603568,
+                "absolute_error": 0.0014604303228704651
+              },
+              {
+                "steps": 1000,
+                "price": 5.3780330554353135,
+                "absolute_error": 0.0014124695088746364
+              }
+            ],
+            "tolerance": 0.026883102929632197,
+            "status": "pass",
+            "detail": "1000 步绝对误差 0.00141247 元，阈值 0.0268831 元。步数增加不保证误差单调下降。"
+          },
+          "curve": [
+            {
+              "spot": 60.0,
+              "price": 0.0035978410496255164
+            },
+            {
+              "spot": 62.0,
+              "price": 0.007061501857399594
+            },
+            {
+              "spot": 64.0,
+              "price": 0.013181696049264419
+            },
+            {
+              "spot": 66.0,
+              "price": 0.02350197117020536
+            },
+            {
+              "spot": 68.0,
+              "price": 0.040174296671880105
+            },
+            {
+              "spot": 70.0,
+              "price": 0.06606811818283775
+            },
+            {
+              "spot": 72.0,
+              "price": 0.10485294651863186
+            },
+            {
+              "spot": 74.0,
+              "price": 0.1610400038999904
+            },
+            {
+              "spot": 76.0,
+              "price": 0.2399714066595715
+            },
+            {
+              "spot": 78.0,
+              "price": 0.347750247531331
+            },
+            {
+              "spot": 80.0,
+              "price": 0.4911110144628834
+            },
+            {
+              "spot": 82.0,
+              "price": 0.6772361136609897
+            },
+            {
+              "spot": 84.0,
+              "price": 0.9135299188074004
+            },
+            {
+              "spot": 86.0,
+              "price": 1.2073659852294583
+            },
+            {
+              "spot": 88.0,
+              "price": 1.565825374323964
+            },
+            {
+              "spot": 90.0,
+              "price": 1.9954442877143883
+            },
+            {
+              "spot": 92.0,
+              "price": 2.5019875771469344
+            },
+            {
+              "spot": 94.0,
+              "price": 3.090261572997573
+            },
+            {
+              "spot": 96.0,
+              "price": 3.7639755944723383
+            },
+            {
+              "spot": 98.0,
+              "price": 4.525657036044144
+            },
+            {
+              "spot": 100.0,
+              "price": 5.376620585926439
+            },
+            {
+              "spot": 102.0,
+              "price": 6.316988334307574
+            },
+            {
+              "spot": 104.0,
+              "price": 7.345754545288685
+            },
+            {
+              "spot": 106.0,
+              "price": 8.460886829708613
+            },
+            {
+              "spot": 108.0,
+              "price": 9.659454374072624
+            },
+            {
+              "spot": 110.0,
+              "price": 10.937773664418387
+            },
+            {
+              "spot": 112.0,
+              "price": 12.291562639801711
+            },
+            {
+              "spot": 114.0,
+              "price": 13.716095232588884
+            },
+            {
+              "spot": 116.0,
+              "price": 15.206349611254325
+            },
+            {
+              "spot": 118.0,
+              "price": 16.75714496051782
+            },
+            {
+              "spot": 120.0,
+              "price": 18.363263166371638
+            },
+            {
+              "spot": 122.0,
+              "price": 20.019553207538692
+            },
+            {
+              "spot": 124.0,
+              "price": 21.72101731363898
+            },
+            {
+              "spot": 126.0,
+              "price": 23.46287899020834
+            },
+            {
+              "spot": 128.0,
+              "price": 25.240633815811094
+            },
+            {
+              "spot": 130.0,
+              "price": 27.05008449231474
+            },
+            {
+              "spot": 132.0,
+              "price": 28.887361996442166
+            },
+            {
+              "spot": 134.0,
+              "price": 30.74893486862078
+            },
+            {
+              "spot": 136.0,
+              "price": 32.6316087178063
+            },
+            {
+              "spot": 138.0,
+              "price": 34.53251795274383
+            },
+            {
+              "spot": 140.0,
+              "price": 36.44911160323625
+            }
+          ],
+          "interpretation": [
+            "模型给出的理论看涨期权价值为 5.3766206 元/单位标的，不含合约乘数、交易费用或买卖价差。",
+            "股价下降通常降低看涨期权价值。",
+            "提高波动率通常提高欧式期权价值；Greeks 是其他条件不变时的局部敏感性，不能代替大幅冲击的重新定价。",
+            "假设股价服从几何布朗运动、利率和波动率恒定、无分红、可连续对冲且市场无摩擦。历史或主观波动率不是未来波动率的保证。"
+          ],
+          "scenario_settings": {
+            "spot_change_pct": -10.0,
+            "volatility_target_pct": 40.0,
+            "rate_shift_bp": 100.0
+          },
+          "approximation_comparison": {
+            "rows": [
+              {
+                "scenario": "股价变动 -10%",
+                "method": "Delta 一阶近似",
+                "formula": "ΔV ≈ Delta × ΔS",
+                "estimated_change": -4.478710581892643,
+                "estimated_price": 0.897910004033796,
+                "actual_change": -3.3811762982120506,
+                "absolute_error": 1.0975342836805924
+              },
+              {
+                "scenario": "股价变动 -10%",
+                "method": "Delta＋Gamma 二阶近似",
+                "formula": "ΔV ≈ Delta × ΔS + ½ × Gamma × (ΔS)²",
+                "estimated_change": -3.35997820236579,
+                "estimated_price": 2.016642383560649,
+                "actual_change": -3.3811762982120506,
+                "absolute_error": 0.021198095846260756
+              },
+              {
+                "scenario": "股价变动 -10%",
+                "method": "完整重新定价",
+                "formula": "ΔV = V(情景参数) − V(基准参数)",
+                "estimated_change": -3.3811762982120506,
+                "estimated_price": 1.9954442877143883,
+                "actual_change": -3.3811762982120506,
+                "absolute_error": 0.0
+              },
+              {
+                "scenario": "波动率设为 40%",
+                "method": "Vega 一阶近似",
+                "formula": "ΔV ≈ Vega(每百分点) × 波动率变化(百分点)",
+                "estimated_change": 4.1952464232257,
+                "estimated_price": 9.57186700915214,
+                "actual_change": 4.2214160509239775,
+                "absolute_error": 0.026169627698277687
+              },
+              {
+                "scenario": "利率变动 +100 bp",
+                "method": "Rho 一阶近似",
+                "formula": "ΔV ≈ Rho(每百分点) × 利率变化(百分点)",
+                "estimated_change": 0.19705242616499996,
+                "estimated_price": 5.573673012091438,
+                "actual_change": 0.1993560581438487,
+                "absolute_error": 0.0023036319788487525
+              }
+            ],
+            "note": "本次股价冲击下，加入Gamma后的二阶近似更接近完整重新定价；该结论不保证对其他参数或冲击同样成立。",
+            "caveat": "各情景只改变一个因素。近似价格可能为负或越过无套利边界，保留原始近似值以展示误差，不截断为合法模型价格。"
+          },
+          "formulas": {
+            "d1": "[ln(S/K) + (r + σ²/2)T] / (σ√T)",
+            "d2": "d1 − σ√T",
+            "call": "C = S·Φ(d1) − K·exp(−rT)·Φ(d2)",
+            "put": "P = K·exp(−rT)·Φ(−d2) − S·Φ(−d1)",
+            "parity": "C − P = S − K·exp(−rT)"
+          },
+          "data_source": "用户手工输入的教学参数；未获取实时行情。",
+          "model": "Black–Scholes（欧式、无分红）",
+          "ai_enabled": false,
+          "engine_version": "ea0a6b36c32f",
+          "overall_status": "pass"
+        },
+        "state": {
+          "spot": 100.0,
+          "strike": 105.0,
+          "rate": 2.0,
+          "rate_unit": "percent",
+          "volatility": 25.0,
+          "volatility_unit": "percent",
+          "rate_convention": "continuous",
+          "dividend_yield": 0,
+          "dividend_unit": "percent",
+          "exercise_style": "european",
+          "option_type": "call",
+          "maturity": 0.5,
+          "maturity_unit": "years",
+          "scenario": {
+            "spot_change_pct": -10.0
+          }
+        },
+        "message": "理论价格为 5.37662059 元/单位标的。\n参数来自本轮确认和已确认的上下文，数值由 Python Black–Scholes 计算。\n核查结果：输入合法性与模型范围 pass；无套利价格边界 pass；看涨看跌平价 pass；情景变化方向 pass；CRR 二叉树交叉验证 pass。\n模型给出的理论看涨期权价值为 5.3766206 元/单位标的，不含合约乘数、交易费用或买卖价差。\n股价下降通常降低看涨期权价值。\n提高波动率通常提高欧式期权价值；Greeks 是其他条件不变时的局部敏感性，不能代替大幅冲击的重新定价。\n假设股价服从几何布朗运动、利率和波动率恒定、无分红、可连续对冲且市场无摩擦。历史或主观波动率不是未来波动率的保证。\n完整参数、Greeks、情景与计算依据请查看下方分析和本次报告。情景为单因素独立比较，未指定的冲击采用界面教学设定。",
+        "report_url": "/report/671f0c499924"
+      }
+    },
+    {
+      "input": "无分红欧式看涨，现价100元，执行价105元，年化连续复利无风险利率2%，剩余半年，年化波动率25%。请计算。",
+      "response": {
+        "status": "error",
+        "request_id": "2f46b33a4d73",
+        "message": "本地文件读写失败，未能保存可追溯记录；本次不返回计算结果。"
+      }
+    }
+  ]
+}

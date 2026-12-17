@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>期权实验室 · 本地验证版</title>
+<title>期权实验室 · 规则对话助手</title>
 <style>
 :root{--ink:#202c41;--muted:#7a8495;--line:#e9edf3;--blue:#355bdb;--bg:#f5f6f9;--green:#188267;--red:#b66a60}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.65 'Segoe UI','Microsoft YaHei',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -25,12 +25,21 @@ button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:no
 @media(prefers-reduced-motion:reduce){button,.input-wrap{transition:none}}
 
 .chart text{fill:#657287;font-size:13px}
+
+.dialogue-panel{background:white;border:1px solid #e1e6ed;border-radius:12px;padding:22px 26px;margin-bottom:20px}
+.dialogue-panel h2{font-size:19px;color:#294777;margin:0 0 5px}.dialogue-panel p{font-size:14px;color:#657287;margin:0 0 12px}
+.chat-log{max-height:300px;overflow:auto;display:grid;gap:10px;margin-bottom:14px}
+.chat-message{font-size:15px;white-space:pre-wrap;line-height:1.8;padding:12px 16px;background:#f4f6fb;border-radius:8px}
+.chat-message.user{background:#edf2ff;border-left:3px solid #355bdb}.chat-message a{display:inline-block;margin-top:8px}
+.chat-compose{display:flex;gap:10px;align-items:center}.chat-compose input{border:1px solid #cfd8e7;border-radius:7px;height:44px;flex:1;font-size:15px}.chat-compose button{flex-shrink:0}
+@media(max-width:720px){.dialogue-panel{padding:18px}.chat-compose{flex-wrap:wrap}.chat-compose input{min-width:100%}}
+
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 17c4 0 5-1 7-5s3-5 9-5" stroke="#355bdb" stroke-width="2.2" stroke-linecap="round"/><path d="M4 20h16M4 4v16" stroke="#a9b9e7" stroke-width="1.2"/></svg></div><span class="brand-name">期权实验室</span><span class="brand-subtitle">金融分析工作台</span></div>
-  <div class="environment"><span class="local"><i class="status-dot"></i>本机运行</span><span class="pending">大模型未接入</span></div>
+  <div class="environment"><span class="local"><i class="status-dot"></i>Python 定价</span><span class="pending">规则对话助手</span></div>
 </header>
 <div class="page">
   <div class="page-heading"><div><div class="course">金融资产定价与风险管理 · 教学验证</div><h1>欧式期权分析</h1></div><div class="page-actions">
@@ -38,6 +47,12 @@ button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:no
     <button type="button" class="button" id="downloadHtml" aria-label="导出离线 HTML" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m-3-3 3 3 3-3M4 13v3h12v-3"/></svg>导出 HTML</button>
     <button type="button" class="button emphasis" id="openReport" aria-label="打开 / 打印分析报告" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h7l3 3v11H5zM12 3v4h3M8 10h4m-4 3h4"/></svg>分析报告</button>
   </div></div>
+  <section class="dialogue-panel" aria-labelledby="chatTitle">
+    <h2 id="chatTitle">期权对话助手</h2>
+    <p>规则编程实现 · 支持中文参数追问和多轮修改 · 数值由 Python 工具生成</p>
+    <div id="chatLog" class="chat-log" aria-live="polite"><div class="chat-message">请描述无分红欧式期权的参数。例如“欧式看涨，无分红，现价100元，执行价105元，年化连续复利无风险利率2%”，我会追问缺少的信息。</div></div>
+    <form id="chatForm" class="chat-compose"><input id="chatInput" aria-label="输入期权问题" placeholder="输入期权问题，或说“波动率改为40%，其他不变”" maxlength="2000" required autocomplete="off"><button class="button emphasis" id="chatSend" type="submit">发送</button><button class="button" id="chatReset" type="button">新对话</button></form>
+  </section>
   <div class="workspace">
     <aside class="inputs">
       <form id="pricingForm" novalidate>
@@ -53,7 +68,7 @@ button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:no
         <button type="submit" class="calculate" id="calculateBtn">计算价格并核查<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></button>
         <p class="input-footnote">利率与波动率填百分数，例如 2 和 25</p>
       </form>
-      <div class="scope-note"><strong>Black–Scholes · 欧式 · 无分红</strong>打开页面时使用课程示例做一次本地计算。数值均由 Python 生成，不获取行情、不调用模型 API。</div>
+      <div class="scope-note"><strong>Black–Scholes · 欧式 · 无分红</strong>打开页面时使用课程示例计算。数值均由 Python 生成，不获取行情、不调用模型 API。</div>
     </aside>
     <main class="analysis">
       <div id="alert" class="alert" role="alert" hidden></div>
@@ -78,7 +93,7 @@ button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:no
 d2 = d1 − σ√T
 C = S·Φ(d1) − K·exp(−rT)·Φ(d2)
 P = K·exp(−rT)·Φ(−d2) − S·Φ(−d1)</pre></div></details>
-          <div class="test-bar"><div><h3>本地自动化测试</h3><span class="test-result" id="testSummary">读取已有报告…</span></div><div class="toolbar"><button type="button" class="small-btn" id="downloadReport" disabled>下载报告</button><button type="button" class="small-btn" id="runTests">运行全部测试</button></div></div>
+          <div class="test-bar"><div><h3>本地自动化测试</h3><span class="test-result" id="testSummary">读取已有报告…</span></div><div class="toolbar"><button type="button" class="small-btn" id="downloadReport" disabled>下载报告</button><button type="button" class="small-btn" id="runTests" disabled title="完整测试请使用源码在本地运行">已有测试报告</button></div></div>
           <p class="notice">这些测试不调用模型。AI 的自然语言理解、主动追问、真实工具调用与解释质量仍待接入后实测。</p>
           <details class="fold inner-fold"><summary>查看全部测试案例</summary><div class="fold-content test-cases" id="testCases"></div></details>
         </div>
@@ -88,7 +103,7 @@ P = K·exp(−rT)·Φ(−d2) − S·Φ(−d1)</pre></div></details>
       </div>
     </main>
   </div>
-  <footer class="footer"><span>教学验证原型 · 所有价格按每单位标的计，不含费用与合约乘数</span><span>本机运行 · 不使用扣子积分</span></footer>
+  <footer class="footer"><span>教学验证原型 · 所有价格按每单位标的计，不含费用与合约乘数</span><span>Python 定价 · 不使用扣子积分</span></footer>
 </div>
 <script>
 
@@ -106,8 +121,8 @@ form.addEventListener('input',markDirty);form.addEventListener('change',markDirt
 function loadExample(preset){const defaults={spot:'100',strike:'105',maturity:'0.5',maturity_unit:'years',rate:'2',volatility:'25',exercise_style:'european',dividend_yield:'0',spot_change_pct:'-10',volatility_target_pct:'40',rate_shift_bp:'100'};for(const [key,value]of Object.entries(defaults))$(key).value=value;form.elements.option_type.value='call';if(preset==='missing')$('maturity').value='';if(preset==='negative')$('volatility').value='-25';if(preset==='expiry')$('maturity').value='0';if(preset==='american')$('exercise_style').value='american';markDirty();showAlert('参数已载入，请点击“计算价格并核查”。');}
 $('loadExample').addEventListener('click',()=>loadExample());for(const btn of document.querySelectorAll('[data-preset]'))btn.addEventListener('click',()=>loadExample(btn.dataset.preset));
 function collect(){const body=Object.fromEntries(new FormData(form).entries());body.rate_unit='percent';body.volatility_unit='percent';body.dividend_unit='percent';body.scenario={};for(const key of ['spot_change_pct','volatility_target_pct','rate_shift_bp']){body.scenario[key]=body[key];delete body[key];}return body;}
-async function api(path,body){const response=await fetch(path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let value;try{value=await response.json();}catch{throw Error('本地服务未返回有效JSON，请检查启动窗口。');}return {ok:response.ok,value};}
-form.addEventListener('submit',async event=>{event.preventDefault();const button=$('calculateBtn'),submitted=collect();button.disabled=true;$('openReport').disabled=true;$('downloadHtml').disabled=true;button.textContent='正在本机计算与核查…';$('overallTag').dataset.state='loading';$('alert').hidden=true;try{const {ok,value}=await api('/api/calculate',submitted);if(!ok){clearComputed();showAlert(value.message||'计算失败。',true);$('rawRecord').textContent=JSON.stringify(value,null,2);if(value.fields?.length)$(value.fields[0])?.focus();return;}latestRecord=value;render(value);if(value.result.overall_status!=='pass')showAlert(value.result.overall_status==='fail'?'存在未通过的检查，请查看核查详情。':'计算已完成，但部分检查不适用或未能完成。',value.result.overall_status==='fail');if(value.result.valuation.boundary_note)showAlert(value.result.valuation.boundary_note);if(JSON.stringify(collect())!==JSON.stringify(submitted))markDirty();}catch(error){clearComputed();showAlert('无法完成本地计算：'+error.message,true);}finally{button.disabled=false;button.textContent='计算价格并核查';}});
+async function api(path,body){const response=await fetch(path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let value;try{value=await response.json();}catch{throw Error('计算服务未返回有效JSON，请稍后重试。');}return {ok:response.ok,value};}
+form.addEventListener('submit',async event=>{event.preventDefault();const button=$('calculateBtn'),submitted=collect();button.disabled=true;$('openReport').disabled=true;$('downloadHtml').disabled=true;button.textContent='正在计算与核查…';$('overallTag').dataset.state='loading';$('alert').hidden=true;try{const {ok,value}=await api('/api/calculate',submitted);if(!ok){clearComputed();showAlert(value.message||'计算失败。',true);$('rawRecord').textContent=JSON.stringify(value,null,2);if(value.fields?.length)$(value.fields[0])?.focus();return;}latestRecord=value;render(value);if(value.result.overall_status!=='pass')showAlert(value.result.overall_status==='fail'?'存在未通过的检查，请查看核查详情。':'计算已完成，但部分检查不适用或未能完成。',value.result.overall_status==='fail');if(value.result.valuation.boundary_note)showAlert(value.result.valuation.boundary_note);if(JSON.stringify(collect())!==JSON.stringify(submitted))markDirty();}catch(error){clearComputed();showAlert('无法完成计算：'+error.message,true);}finally{button.disabled=false;button.textContent='计算价格并核查';}});
 function render(record){const r=record.result,v=r.valuation;$('overallTag').dataset.state=r.overall_status;$('price').textContent=fmt(v.price);$('resultLabel').textContent=`欧式${r.parameters.option_type==='call'?'看涨':'看跌'}期权 · 理论价格`;$('overallTag').textContent=r.overall_status==='pass'?'计算完成 · 核查通过':r.overall_status==='fail'?'计算完成 · 存在未通过检查':'计算完成 · 部分未验证';$('requestLine').textContent=`记录 ${record.request_id} · ${record.timestamp.slice(11,19)}`;$('downloadRecord').disabled=false;$('openReport').disabled=false;$('downloadHtml').disabled=false;
 const defs=[['Delta Δ','delta','股价增加 1 元'],['Gamma Γ','gamma','Delta 对股价的变化率'],['Vega ν','vega_per_1pct','波动率增加 1 个百分点'],['Theta Θ','theta_per_day','时间经过 1 天'],['Rho ρ','rho_per_1pct','利率增加 1 个百分点']];$('greeks').replaceChildren(...defs.map(([name,key,unit])=>{const d=element('div');d.append(element('div','greek-name',name),element('div','greek-value',fmt(v.greeks[key],5)),element('div','greek-unit',unit));return d;}));
 $('scenarios').replaceChildren(...r.scenarios.map(item=>{const d=element('div','scenario-row');const label=element('div','scenario-label');label.append(element('span','',item.title),element('span','subtle',item.changed_field==='spot'?fmt(item.changed_value,2)+' 元':fmt(item.changed_value*100,1)+'%'));const prefix=item.price_change>0?'+':'';d.append(label,element('div','scenario-price',fmt(item.price)+' 元'),element('div','change '+(item.price_change<0?'negative':'positive'),`${prefix}${fmt(item.price_change)} 元 · ${item.change_pct===null?'基准价格过小，比例不适用':(item.change_pct>0?'+':'')+fmt(item.change_pct,2)+'%'}`),element('div','scenario-hint','相对本次基准价格，其他参数保持不变'));return d;}));
@@ -119,7 +134,7 @@ $('openReport').addEventListener('click',()=>{if(latestRecord)window.open('/repo
 $('downloadRecord').addEventListener('click',()=>{if(latestRecord)download(latestRecord,'calculation-'+latestRecord.request_id+'.json');});$('downloadReference').addEventListener('click',async()=>{try{const{ok,value}=await api('/api/reference');if(!ok)throw Error(value.message);download(value,'independent-reference.json');}catch(error){showAlert('无法获取参考答案：'+error.message,true);}});
 function showReport(report){latestReport=report;if(report.matches_current_code===false){$('testSummary').textContent='历史测试报告：计算代码已更新，请重新运行测试。';$('testSummary').className='test-result stale';$('downloadReport').disabled=false;$('testCases').replaceChildren();return;}$('testSummary').textContent=`${report.passed} / ${report.total} 项通过 · ${report.timestamp.slice(0,19).replace('T',' ')}`;$('testSummary').className='test-result '+(report.success?'success':'failure');$('downloadReport').disabled=false;$('testCases').replaceChildren(...report.cases.map(item=>{const row=element('div','test-case '+item.status);row.append(element('b','',item.status==='pass'?'PASS':'FAIL'),element('span','',item.description));if(item.detail)row.title=item.detail;return row;}));}
 $('downloadReport').addEventListener('click',()=>{if(latestReport)download(latestReport,'local-test-report.json');});$('runTests').addEventListener('click',async()=>{const btn=$('runTests');btn.disabled=true;btn.textContent='本机测试中…';try{const{ok,value}=await api('/api/tests',{});if(!ok)throw Error(value.message);showReport(value);}catch(error){$('testSummary').textContent='测试未完成：'+error.message;$('testSummary').className='test-result failure';}finally{btn.disabled=false;btn.textContent='运行全部测试';}});
-(async()=>{try{const{ok,value}=await api('/api/test-report');if(ok)showReport(value);else $('testSummary').textContent='尚无报告，点击右侧按钮即可在本机运行。';}catch{$('testSummary').textContent='无法读取报告，请确认本地服务已启动。';}})();
+(async()=>{try{const{ok,value}=await api('/api/test-report');if(ok)showReport(value);else $('testSummary').textContent='尚无报告，点击右侧按钮即可在Python 定价。';}catch{$('testSummary').textContent='无法读取报告，请确认本地服务已启动。';}})();
 
 
 function activateView(name, focusTab=false){
@@ -147,6 +162,12 @@ for(const tab of viewTabs){
 
 
 form.requestSubmit();
+
+let chatState={};
+function appendChat(message,isUser=false,link=null){const row=document.createElement('div');row.className='chat-message'+(isUser?' user':'');row.textContent=message;if(link){const a=document.createElement('a');a.href=link;a.textContent='查看本次计算报告';a.target='_blank';a.rel='noopener';row.append(document.createElement('br'),a);}const log=$('chatLog');log.append(row);log.scrollTop=log.scrollHeight;}
+$('chatReset').addEventListener('click',()=>{chatState={};$('chatLog').replaceChildren();appendChat('已清空对话参数。请提供新的欧式期权条件。下方表单的计算结果独立保留。');});
+$('chatForm').addEventListener('submit',async event=>{event.preventDefault();const message=$('chatInput').value.trim();if(!message)return;appendChat(message,true);$('chatInput').value='';$('chatSend').disabled=true;$('chatReset').disabled=true;try{const {ok,value}=await api('/api/chat',{message,state:chatState});if(value.state)chatState=value.state;appendChat(value.message||'服务没有返回可用答复。',false,value.report_url);if(ok&&value.status==='success'){latestRecord=value;render(value);for(const [key,val] of Object.entries(value.raw_input)){if($(key)&&typeof val!=='object')$(key).value=val;}for(const key of ['rate','volatility','dividend_yield'])if(value.raw_input[key.replace('dividend_yield','dividend')+'_unit']==='decimal')$(key).value=Number(value.raw_input[key])*100;for(const [key,val] of Object.entries(value.result.scenario_settings))if($(key))$(key).value=val;}else if(value.status!=='success'){clearComputed();}}catch{appendChat('服务暂时不可用，本轮未计算。请确认计算服务已启动。');}finally{$('chatSend').disabled=false;$('chatReset').disabled=false;}});
+
 </script>
 </body>
 </html>

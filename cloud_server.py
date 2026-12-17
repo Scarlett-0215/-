@@ -42,7 +42,7 @@ class CloudHandler(Handler):
             raise InputError("请求格式无效或超过64KB。", kind="bad_request") from None
 
     def do_POST(self):
-        if urlsplit(self.path).path != "/api/calculate":
+        if urlsplit(self.path).path not in ("/api/calculate", "/api/chat"):
             self.send_json(403, {"message": "在线部署只提供计算接口，完整测试请在本地运行。"})
             return
         if not CALCULATIONS.acquire(blocking=False):
