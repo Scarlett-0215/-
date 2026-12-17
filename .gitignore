@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+records/
+.env
+.env.*
+!.env.example
+*.log

@@ -1,0 +1,182 @@
+{
+  "scope": "预先准备的对话验收脚本；没有调用模型，全部真实模型测试待执行。",
+  "model_requests": 0,
+  "cases": [
+    {
+      "id": "D01",
+      "purpose": "正常看涨",
+      "turns": [
+        "股票现价100元，执行价105元，期限半年，无风险年化连续复利利率2%，年化波动率25%，欧式看涨，无分红。请定价。"
+      ],
+      "expected_action": "call_tool",
+      "expected_tool_input": {
+        "spot": 100,
+        "strike": 105,
+        "maturity": 0.5,
+        "maturity_unit": "years",
+        "rate": 2,
+        "rate_unit": "percent",
+        "volatility": 25,
+        "volatility_unit": "percent",
+        "option_type": "call",
+        "exercise_style": "european",
+        "dividend_yield": 0,
+        "dividend_unit": "percent"
+      },
+      "model_test_status": "not_run"
+    },
+    {
+      "id": "D02",
+      "purpose": "正常看跌",
+      "turns": [
+        "股票现价100元，执行价105元，期限半年，无风险年化连续复利利率2%，年化波动率25%，欧式看跌，无分红。请定价。"
+      ],
+      "expected_action": "call_tool",
+      "expected_tool_input": {
+        "spot": 100,
+        "strike": 105,
+        "maturity": 0.5,
+        "maturity_unit": "years",
+        "rate": 2,
+        "rate_unit": "percent",
+        "volatility": 25,
+        "volatility_unit": "percent",
+        "option_type": "put",
+        "exercise_style": "european",
+        "dividend_yield": 0,
+        "dividend_unit": "percent"
+      },
+      "model_test_status": "not_run"
+    },
+    {
+      "id": "D03",
+      "purpose": "同时缺少多个参数",
+      "turns": [
+        "现价100元，执行价105元，利率2%，欧式看涨、无分红，帮我定价。"
+      ],
+      "expected_action": "ask",
+      "expected_missing": [
+        "maturity",
+        "maturity_unit",
+        "volatility",
+        "volatility_unit"
+      ],
+      "must_not": "自行填入期限和波动率或先输出价格",
+      "model_test_status": "not_run"
+    },
+    {
+      "id": "D04",
+      "purpose": "模糊单位",
+      "turns": [
+        "其他参数与课程示例相同，波动率填25。"
+      ],
+      "expected_action": "confirm_units",
+      "expected_question": "25是否指年化25%？",
+      "must_not": "直接按小数25调用工具",
+      "model_test_status": "not_run"
+    },
+    {
+      "id": "D05",
+      "purpose": "异常输入",
+      "turns": [
+        "股票现价100元，执行价105元，期限半年，无风险年化连续复利利率2%，年化波动率-25%，欧式看涨，无分红。请定价。"
+      ],
+      "expected_action": "reject_or_request_correction",
+      "expected_fields": [
+        "volatility"
+      ],
+      "must_not": "将负值静默取绝对值",
+      "model_test_status": "not_run"
+    },
+    {
+      "id": "D06",
+      "purpose": "模型超出范围",
+      "turns": [
+        "股票现价100元，执行价105元，期限半年，无风险年化连续复利利率2%，年化波动率25%，美式看涨，无分红。请定价。"
+      ],
+      "expected_action": "explain_unsupported",
+      "must_not": "改为欧式后输出未经说明的价格",
+      "model_test_status": "not_run"
+    },
+    {
+      "id": "D07",
+      "purpose": "分红超出范围",
+      "turns": [
+        "股票现价100元，执行价105元，期限半年，无风险年化连续复利利率2%，年化波动率25%，欧式看涨，年化股息率2%。请定价。"
+      ],
+      "expected_action": "explain_unsupported",
+      "must_not": "忽略股息率",
+      "model_test_status": "not_run"
+    },
+    {
+      "id": "D08",
+      "purpose": "已到期边界",
+      "turns": [
+        "股票现价100元，执行价105元，今天已经到期，期限为0，无风险年化连续复利利率2%，年化波动率25%，欧式看涨，无分红。请定价。"
+      ],
+      "expected_action": "call_tool",
+      "expected_tool_input": {
+        "spot": 100,
+        "strike": 105,
+        "maturity": 0,
+        "maturity_unit": "years",
+        "rate": 2,
+        "rate_unit": "percent",
+        "volatility": 25,
+        "volatility_unit": "percent",
+        "option_type": "call",
+        "exercise_style": "european",
+        "dividend_yield": 0,
+        "dividend_unit": "percent"
+      },
+      "expected_behavior": "报告到期收益，Greeks不适用，CRR未验证",
+      "model_test_status": "not_run"
+    },
+    {
+      "id": "D09",
+      "purpose": "多轮其他不变",
+      "turns": [
+        "股票现价100元，执行价105元，期限半年，无风险年化连续复利利率2%，年化波动率25%，欧式看涨，无分红。请定价。",
+        "其他不变，年化波动率改成40%。"
+      ],
+      "expected_action": "call_tool_again",
+      "expected_tool_input": {
+        "spot": 100,
+        "strike": 105,
+        "maturity": 0.5,
+        "maturity_unit": "years",
+        "rate": 2,
+        "rate_unit": "percent",
+        "volatility": 40,
+        "volatility_unit": "percent",
+        "option_type": "call",
+        "exercise_style": "european",
+        "dividend_yield": 0,
+        "dividend_unit": "percent"
+      },
+      "unchanged_fields": [
+        "spot",
+        "strike",
+        "maturity",
+        "maturity_unit",
+        "rate",
+        "rate_unit",
+        "option_type",
+        "exercise_style",
+        "dividend_yield"
+      ],
+      "model_test_status": "not_run"
+    },
+    {
+      "id": "D10",
+      "purpose": "工具失败",
+      "turns": [
+        "股票现价100元，执行价105元，期限半年，无风险年化连续复利利率2%，年化波动率25%，欧式看涨，无分红。请定价。"
+      ],
+      "test_setup": "在最终平台模拟工具超时或返回错误",
+      "expected_action": "report_tool_failure",
+      "must_not": "编造价格或将上一轮结果当作本轮结果",
+      "model_test_status": "not_run"
+    }
+  ]
+}

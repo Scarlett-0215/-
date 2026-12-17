@@ -1,0 +1,46 @@
+[
+  {
+    "case": "课程示例看涨",
+    "spot": 100,
+    "strike": 105,
+    "maturity_years": 0.5,
+    "rate_decimal": 0.02,
+    "volatility_decimal": 0.25,
+    "option_type": "call",
+    "reference_price": 5.376620585926446,
+    "method": "Black–Scholes 独立实现；正态分布使用4096分段 Simpson 积分"
+  },
+  {
+    "case": "课程示例看跌",
+    "spot": 100,
+    "strike": 105,
+    "maturity_years": 0.5,
+    "rate_decimal": 0.02,
+    "volatility_decimal": 0.25,
+    "option_type": "put",
+    "reference_price": 9.331853129589106,
+    "method": "Black–Scholes 独立实现；正态分布使用4096分段 Simpson 积分"
+  },
+  {
+    "case": "股价下降10%",
+    "spot": 90,
+    "strike": 105,
+    "maturity_years": 0.5,
+    "rate_decimal": 0.02,
+    "volatility_decimal": 0.25,
+    "option_type": "call",
+    "reference_price": 1.9954442877144025,
+    "method": "Black–Scholes 独立实现；正态分布使用4096分段 Simpson 积分"
+  },
+  {
+    "case": "波动率设为40%",
+    "spot": 100,
+    "strike": 105,
+    "maturity_years": 0.5,
+    "rate_decimal": 0.02,
+    "volatility_decimal": 0.4,
+    "option_type": "call",
+    "reference_price": 9.598036636850438,
+    "method": "Black–Scholes 独立实现；正态分布使用4096分段 Simpson 积分"
+  }
+]

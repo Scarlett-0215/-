@@ -1,0 +1,264 @@
+{
+  "timestamp": "2026-12-17T11:45:00+08:00",
+  "scope": "本地计算与确定性流程；未验证大模型追问、真实工具调用或解释质量。",
+  "total": 34,
+  "passed": 34,
+  "failed": 0,
+  "success": true,
+  "cases": [
+    {
+      "id": "test_all_greeks_finite_difference",
+      "description": "五项Greeks：看涨、看跌均与中心差分一致，单位按百分点及天换算。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_american_unsupported",
+      "description": "超出范围：美式期权明确拒绝，不能冒充欧式结果。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_approximation_not_clipped",
+      "description": "近似局限：大幅冲击下负的近似价格保留，完整模型价格仍合法。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_approximations_against_reference",
+      "description": "教学近似：Delta、Delta+Gamma、Vega与Rho的误差按独立重定价变化核算。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_crr_invalid_probability_not_pass",
+      "description": "交叉验证失败处理：极低波动下无效CRR概率必须标为未验证。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_crr_reference",
+      "description": "独立方法：1000步CRR看涨与看跌价格均接近积分参考答案。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_curve_covers_custom_shock",
+      "description": "曲线范围：包含大幅股价情景并保留精确的当前现价点。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_custom_scenarios_independent_reference",
+      "description": "自定义冲击：看涨和看跌的股价、波动率、利率情景均与独立参考一致。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_deep_otm_put_delta",
+      "description": "尾部精度：深度虚值看跌Delta保留负号和非零尾部，并与价格差分一致。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_degenerate_approximations",
+      "description": "退化情形：到期或零波动率时近似标不适用，完整重新定价仍有效。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_dividends_unsupported",
+      "description": "超出范围：非零股息不能静默忽略。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_expiry_payoffs",
+      "description": "到期边界：按内在价值计算，Greeks标为不适用。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_high_magnitude_rejected",
+      "description": "数值极端：过大利率期限组合拒绝输出，不输出NaN或无穷。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_input_not_mutated",
+      "description": "参数追溯：计算和情景分析不能修改原始输入。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_missing_parameters",
+      "description": "信息缺失：同时列出缺少的期限和波动率，停止计算。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_near_expiry",
+      "description": "边界案例：近到期平值价格有限、非负，Greeks可计算。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_negative_rate",
+      "description": "负利率：合法负利率可以定价，平价和边界仍成立。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_negative_volatility",
+      "description": "异常输入：负波动率必须拒绝。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_nonfinite_and_invalid_numbers",
+      "description": "信任边界：拒绝NaN、无穷、布尔、数组和非数字。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_nonpositive_spot_and_strike",
+      "description": "输入检查：非正现价、非正执行价及负期限必须拒绝。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_normal_call_reference",
+      "description": "正常案例1：课程看涨价格与独立积分参考程序一致。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_normal_put_reference",
+      "description": "正常案例2：看跌价格与独立程序一致，股价下跌后价值上升。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_parity_and_bounds",
+      "description": "金融关系：多组参数满足平价与两类期权价格边界。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_report_stale_test_results",
+      "description": "报告版本：历史测试不能冒充本次计算代码的验证结果。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_report_trace_and_escaping",
+      "description": "报告导出：包含同次计算记录和数值，原始输入中的HTML被转义。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_scenario_invalid_inputs",
+      "description": "情景输入：拒绝归零股价、负目标波动率、未知字段、空值及非有限冲击。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_scenarios_do_not_chain",
+      "description": "基准冻结：情景不累加，波动率冲击不沿用股价冲击，原始输入保持不变。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_scenarios_reference",
+      "description": "情景核验：股价90元和波动率40%的结果与独立程序一致。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_unit_equivalence",
+      "description": "单位换算：182.5天与半年、百分数与小数应得到相同价格。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_volatility_decrease_scenario",
+      "description": "情景口径：原波动率高于40%时，设为40%应降低期权价值。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_wrong_units",
+      "description": "异常单位：未知期限单位和带百分号的数值不能静默解释。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_zero_base_percent_change",
+      "description": "零基准价格：变化百分比标为不适用，不输出无穷。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_zero_shocks",
+      "description": "零冲击：三个情景价格不变、所有近似误差为零。",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "test_zero_volatility",
+      "description": "零波动率：使用确定性贴现收益，不除零、不伪造Greeks。",
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "independent_reference": [
+    {
+      "case": "课程示例看涨",
+      "spot": 100,
+      "strike": 105,
+      "maturity_years": 0.5,
+      "rate_decimal": 0.02,
+      "volatility_decimal": 0.25,
+      "option_type": "call",
+      "reference_price": 5.376620585926446,
+      "method": "Black–Scholes 独立实现；正态分布使用4096分段 Simpson 积分"
+    },
+    {
+      "case": "课程示例看跌",
+      "spot": 100,
+      "strike": 105,
+      "maturity_years": 0.5,
+      "rate_decimal": 0.02,
+      "volatility_decimal": 0.25,
+      "option_type": "put",
+      "reference_price": 9.331853129589106,
+      "method": "Black–Scholes 独立实现；正态分布使用4096分段 Simpson 积分"
+    },
+    {
+      "case": "股价下降10%",
+      "spot": 90,
+      "strike": 105,
+      "maturity_years": 0.5,
+      "rate_decimal": 0.02,
+      "volatility_decimal": 0.25,
+      "option_type": "call",
+      "reference_price": 1.9954442877144025,
+      "method": "Black–Scholes 独立实现；正态分布使用4096分段 Simpson 积分"
+    },
+    {
+      "case": "波动率设为40%",
+      "spot": 100,
+      "strike": 105,
+      "maturity_years": 0.5,
+      "rate_decimal": 0.02,
+      "volatility_decimal": 0.4,
+      "option_type": "call",
+      "reference_price": 9.598036636850438,
+      "method": "Black–Scholes 独立实现；正态分布使用4096分段 Simpson 积分"
+    }
+  ],
+  "ai_enabled": false,
+  "coze_requests": 0,
+  "engine_version": "ea0a6b36c32f",
+  "matches_current_code": true
+}
